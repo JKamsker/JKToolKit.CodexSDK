@@ -85,12 +85,24 @@ internal sealed class CodexAppServerFilesystemClient
             },
             ct).ConfigureAwait(false);
 
+        ulong? sizeBytes = null;
+        if (result.TryGetProperty("sizeBytes", out var size) && size.ValueKind != JsonValueKind.Null)
+        {
+            if (size.ValueKind != JsonValueKind.Number || !size.TryGetUInt64(out var value))
+            {
+                throw new InvalidOperationException("fs/getMetadata response property 'sizeBytes' must be an unsigned 64-bit integer or null.");
+            }
+
+            sizeBytes = value;
+        }
+
         return new FsGetMetadataResult
         {
             IsDirectory = CodexAppServerClientJson.GetRequiredBool(result, JsonFieldNames.IsDirectory, "fs/getMetadata response"),
             IsFile = CodexAppServerClientJson.GetRequiredBool(result, JsonFieldNames.IsFile, "fs/getMetadata response"),
             CreatedAtMs = CodexAppServerClientJson.GetRequiredInt64(result, "createdAtMs", "fs/getMetadata response"),
             ModifiedAtMs = CodexAppServerClientJson.GetRequiredInt64(result, "modifiedAtMs", "fs/getMetadata response"),
+            SizeBytes = sizeBytes,
             Raw = result
         };
     }

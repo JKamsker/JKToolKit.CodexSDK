@@ -120,6 +120,11 @@ public sealed record class FsGetMetadataResult
     public long ModifiedAtMs { get; init; }
 
     /// <summary>
+    /// Gets the size in bytes for a regular file, or null for other paths and older servers.
+    /// </summary>
+    public ulong? SizeBytes { get; init; }
+
+    /// <summary>
     /// Gets the raw JSON payload.
     /// </summary>
     public required JsonElement Raw { get; init; }

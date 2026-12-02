@@ -373,8 +373,14 @@ public sealed class AuthAccountConfigWrappersTests
         });
     }
 
-    [Fact]
-    public async Task ListModelsAsync_CallsExpectedMethod_AndParsesResponse()
+    [Theory]
+    [InlineData(null)]
+    [InlineData("available")]
+    [InlineData("enrollmentRequired")]
+    [InlineData("unavailableForModel")]
+    [InlineData("default")]
+    [InlineData("futureAvailability")]
+    public async Task ListModelsAsync_CallsExpectedMethod_AndParsesResponse(string? daybreakAvailability)
     {
         var rawResult = JsonSerializer.SerializeToElement(new
         {
@@ -408,7 +414,7 @@ public sealed class AuthAccountConfigWrappersTests
                         migrationMarkdown = "Use the newer model.",
                         retirementAt = 1800000000L
                     },
-                    availableAccessPrograms = new { cyber = new[] { "standard", "daybreakBlue" } }
+                    availableAccessPrograms = new { cyber = new[] { "standard", "daybreakBlue" }, daybreakAvailability }
                 }
             },
             nextCursor = "cursor-2"
@@ -445,6 +451,7 @@ public sealed class AuthAccountConfigWrappersTests
         result.Data[0].UpgradeInfo!.Model.Should().Be("gpt-5.2-codex");
         result.Data[0].UpgradeInfo!.RetirementAt.Should().Be(DateTimeOffset.FromUnixTimeSeconds(1800000000L));
         result.Data[0].AvailableAccessPrograms!.Cyber.Should().Equal("standard", "daybreakBlue");
+        result.Data[0].AvailableAccessPrograms!.DaybreakAvailability.Should().Be(daybreakAvailability);
     }
 
     [Fact]

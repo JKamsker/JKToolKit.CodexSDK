@@ -81,6 +81,12 @@ public sealed record class ModelListEntry
 public sealed record class ModelAccessPrograms
 {
     public IReadOnlyList<string> Cyber { get; init; } = Array.Empty<string>();
+
+    /// <summary>
+    /// Gets the server-resolved Daybreak availability, or null when omitted by older servers.
+    /// </summary>
+    public string? DaybreakAvailability { get; init; }
+
     public required JsonElement Raw { get; init; }
 }
 
