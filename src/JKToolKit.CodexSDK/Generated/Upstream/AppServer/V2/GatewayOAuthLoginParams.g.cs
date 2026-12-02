@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace JKToolKit.CodexSDK.Generated.Upstream.AppServer.V2;
 
 /// <summary>
-/// Authorize a configured provider without changing the default or any thread's provider.
+/// Authorize a configured service without changing the selected model provider.
 /// </summary>
 [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "11.5.2.0 (Newtonsoft.Json v13.0.0.0)")]
 internal partial class GatewayOAuthLoginParams
@@ -27,6 +27,12 @@ internal partial class GatewayOAuthLoginParams
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("modelProvider")]
     public string? ModelProvider { get; set; } = default!;
+
+    /// <summary>
+    /// Available only on `--startup-oauth`. Mutually exclusive with `modelProvider`.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("target")]
+    public Target? Target { get; set; } = default!;
 
     private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
 

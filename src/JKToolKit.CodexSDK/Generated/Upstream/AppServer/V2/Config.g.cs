@@ -23,16 +23,10 @@ internal partial class Config
     /// [UNSTABLE] Optional default for where approval requests are routed for review.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("approvals_reviewer")]
-    public Approvals_reviewer4? Approvals_reviewer { get; set; } = default!;
+    public Approvals_reviewer5? Approvals_reviewer { get; set; } = default!;
 
     [System.Text.Json.Serialization.JsonPropertyName("browser_use")]
     public Browser_use? Browser_use { get; set; } = default!;
-
-    /// <summary>
-    /// Effective tools.client_search_provider hint. Model-selected providers take precedence.
-    /// </summary>
-    [System.Text.Json.Serialization.JsonPropertyName("client_search_provider")]
-    public Client_search_provider? Client_search_provider { get; set; } = default!;
 
     [System.Text.Json.Serialization.JsonPropertyName("compact_prompt")]
     public string? Compact_prompt { get; set; } = default!;
