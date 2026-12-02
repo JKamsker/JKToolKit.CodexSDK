@@ -46,6 +46,12 @@ internal partial class FsGetMetadataResponse
     [System.Text.Json.Serialization.JsonPropertyName("modifiedAtMs")]
     public long ModifiedAtMs { get; set; } = default!;
 
+    /// <summary>
+    /// Size in bytes if the path resolves to a regular file, otherwise null. Older servers omit this field.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("sizeBytes")]
+    public ulong? SizeBytes { get; set; } = default!;
+
     private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
 
     [System.Text.Json.Serialization.JsonExtensionData]

@@ -647,6 +647,7 @@ public sealed class AppServerCommandAndFilesystemTests
         metadata.IsDirectory.Should().BeFalse();
         metadata.CreatedAtMs.Should().Be(123);
         metadata.ModifiedAtMs.Should().Be(456);
+        metadata.SizeBytes.Should().BeNull();
 
         var directory = await client.FsReadDirectoryAsync(new FsReadDirectoryOptions { Path = XPaths.Abs("repo") });
         directory.Entries.Should().ContainSingle();
@@ -655,6 +656,36 @@ public sealed class AppServerCommandAndFilesystemTests
 
         _ = await client.FsCopyAsync(new FsCopyOptions { SourcePath = XPaths.Abs("repo/a.txt"), DestinationPath = XPaths.Abs("repo/b.txt") });
         _ = await client.FsRemoveAsync(new FsRemoveOptions { Path = XPaths.Abs("repo/b.txt"), Force = true });
+    }
+
+    [Theory]
+    [InlineData("0", 0UL)]
+    [InlineData("18446744073709551615", ulong.MaxValue)]
+    [InlineData("null", null)]
+    public async Task FsGetMetadataAsync_ParsesOptionalSizeBytes(string sizeJson, ulong? expected)
+    {
+        using var doc = JsonDocument.Parse("""{"isFile":true,"isDirectory":false,"createdAtMs":123,"modifiedAtMs":456,"sizeBytes":SIZE}""".Replace("SIZE", sizeJson));
+        await using var client = CreateClient(new RecordingRpc { Result = doc.RootElement });
+
+        var result = await client.FsGetMetadataAsync(new FsGetMetadataOptions { Path = XPaths.Abs("repo/a.txt") });
+
+        result.SizeBytes.Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData("-1")]
+    [InlineData("1.5")]
+    [InlineData("18446744073709551616")]
+    [InlineData("\"123\"")]
+    [InlineData("true")]
+    public async Task FsGetMetadataAsync_InvalidSizeBytes_IsRejected(string sizeJson)
+    {
+        using var doc = JsonDocument.Parse("""{"isFile":true,"isDirectory":false,"createdAtMs":123,"modifiedAtMs":456,"sizeBytes":SIZE}""".Replace("SIZE", sizeJson));
+        await using var client = CreateClient(new RecordingRpc { Result = doc.RootElement });
+
+        var act = async () => await client.FsGetMetadataAsync(new FsGetMetadataOptions { Path = XPaths.Abs("repo/a.txt") });
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*sizeBytes*");
     }
 
     [Fact]

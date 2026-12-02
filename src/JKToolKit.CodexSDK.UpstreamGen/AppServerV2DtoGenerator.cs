@@ -100,7 +100,11 @@ internal static partial class AppServerV2DtoGenerator
         // `Target` placeholder instead of the named upstream DTO.
         if (string.Equals(typeName, "McpResourceReadParams", StringComparison.Ordinal))
         {
-            code = code.Replace("public Target? Target", "public McpResourceReadTarget? Target", StringComparison.Ordinal);
+            code = System.Text.RegularExpressions.Regex.Replace(
+                code,
+                @"public Target\d*\? Target\b",
+                "public McpResourceReadTarget? Target",
+                System.Text.RegularExpressions.RegexOptions.CultureInvariant);
         }
 
         return code;

@@ -207,6 +207,7 @@ internal sealed partial class CodexAppServerConfigClient
                     ? new ModelAccessPrograms
                     {
                         Cyber = CodexAppServerClientJson.GetOptionalStringArray(accessPrograms, "cyber") ?? Array.Empty<string>(),
+                        DaybreakAvailability = CodexAppServerClientJson.GetStringOrNull(accessPrograms, "daybreakAvailability"),
                         Raw = accessPrograms.Clone()
                     }
                     : null,

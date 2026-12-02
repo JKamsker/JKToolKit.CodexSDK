@@ -9,19 +9,12 @@ using System.Text.Json.Serialization;
 
 namespace JKToolKit.CodexSDK.Generated.Upstream.AppServer.V2;
 
-/// <summary>
-/// Provider preference selected by the resolved model catalog entry.
-/// </summary>
 [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "11.5.2.0 (Newtonsoft.Json v13.0.0.0)")]
-internal enum WebSearchProvider
+internal enum GatewayOAuthTargetKind
 {
 
-    [System.Runtime.Serialization.EnumMember(Value = @"standalone")]
-    Standalone = 0,
-
-
-    [System.Runtime.Serialization.EnumMember(Value = @"search_mcp")]
-    Search_mcp = 1,
+    [System.Runtime.Serialization.EnumMember(Value = @"configServer")]
+    ConfigServer = 0,
 
 
 }

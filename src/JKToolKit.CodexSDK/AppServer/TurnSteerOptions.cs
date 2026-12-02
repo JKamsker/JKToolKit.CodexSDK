@@ -42,7 +42,9 @@ public sealed class TurnSteerOptions
     public IReadOnlyDictionary<string, string>? ResponsesApiClientMetadataPatch { get; set; }
 
     /// <summary>
-    /// Gets or sets optional client-provided context fragments keyed by opaque source identifier.
+    /// Gets or sets client-provided context fragments keyed by opaque source identifier.
+    /// Null preserves the current set; a map replaces it when input is delivered, and an empty map clears it.
+    /// Clearing the set does not remove previously recorded messages from conversation history.
     /// </summary>
     /// <remarks>
     /// This field is gated behind app-server experimental API capabilities in newer upstream Codex builds.
