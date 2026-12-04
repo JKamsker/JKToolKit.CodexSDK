@@ -19,6 +19,9 @@ internal partial class AgentMessageModeration
     [System.Text.Json.Serialization.JsonPropertyName("moderated")]
     public bool Moderated { get; set; } = default!;
 
+    [System.Text.Json.Serialization.JsonPropertyName("promptWellbeingResults")]
+    public System.Collections.Generic.ICollection<PromptWellbeingResult>? PromptWellbeingResults { get; set; } = default!;
+
     private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
 
     [System.Text.Json.Serialization.JsonExtensionData]
