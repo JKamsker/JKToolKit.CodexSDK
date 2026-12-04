@@ -8,6 +8,28 @@ namespace JKToolKit.CodexSDK.Tests.Unit;
 public sealed class McpRegistrationScopeTests
 {
     [Theory]
+    [InlineData(null)]
+    [InlineData("connector_docs")]
+    public async Task StatusList_ConnectorFilterDoesNotRequireThreadOrServer(string? connectorId)
+    {
+        var client = new CodexAppServerMcpClient((_, parameters, _) =>
+        {
+            var wire = parameters.Should().BeOfType<JKToolKit.CodexSDK.AppServer.Protocol.V2.ListMcpServerStatusParams>().Subject;
+            wire.ConnectorId.Should().Be(connectorId);
+            wire.ThreadId.Should().BeNull();
+            wire.ServerName.Should().BeNull();
+            return Task.FromResult(JsonSerializer.SerializeToElement(new
+            {
+                data = new[] { new { name = "docs", tools = new { } } }
+            }));
+        });
+
+        var page = await client.ListMcpServerStatusAsync(new McpServerStatusListOptions { ConnectorId = connectorId });
+
+        page.Servers.Should().ContainSingle().Which.Tools.Should().BeEmpty();
+    }
+
+    [Theory]
     [InlineData(null, "docs")]
     [InlineData("thr_1", null)]
     [InlineData(null, null)]

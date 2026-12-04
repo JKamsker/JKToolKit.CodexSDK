@@ -38,6 +38,10 @@ public sealed record class ListMcpServerStatusParams
     [JsonPropertyName(JsonFieldNames.ServerName)]
     public string? ServerName { get; init; }
 
+    /// <summary>Gets the optional connector ID used to filter tools within selected servers.</summary>
+    [JsonPropertyName("connectorId")]
+    public string? ConnectorId { get; init; }
+
     /// <summary>Gets the registration scope, requiring a server name and thread id.</summary>
     [JsonPropertyName(JsonFieldNames.EnvironmentId)]
     public string? EnvironmentId { get; init; }

@@ -32,6 +32,12 @@ public sealed class McpServerStatusListOptions
     public string? ServerName { get; set; }
 
     /// <summary>
+    /// Gets or sets a connector ID to match against tool metadata. Selected servers
+    /// remain in the response even when none of their tools match.
+    /// </summary>
+    public string? ConnectorId { get; set; }
+
+    /// <summary>
     /// Gets or sets the registration scope. Requires <see cref="ServerName"/> and <see cref="ThreadId"/>.
     /// Omit to preserve legacy name-only selection.
     /// </summary>
