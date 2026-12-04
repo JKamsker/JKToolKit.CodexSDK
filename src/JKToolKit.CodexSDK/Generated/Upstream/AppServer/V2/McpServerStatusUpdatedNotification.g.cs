@@ -14,6 +14,12 @@ internal partial class McpServerStatusUpdatedNotification
 {
 
     /// <summary>
+    /// Elapsed startup time for a measured attempt. Older servers omit this field.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("durationMs")]
+    public ulong? DurationMs { get; set; } = default!;
+
+    /// <summary>
     /// Registration scope, not necessarily the server's execution environment.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("environmentId")]

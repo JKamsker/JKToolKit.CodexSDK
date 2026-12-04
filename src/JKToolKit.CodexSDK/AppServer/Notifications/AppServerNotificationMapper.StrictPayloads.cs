@@ -71,12 +71,23 @@ internal static partial class AppServerNotificationMapper
             return null;
         }
 
+        ulong? durationMs = null;
+        if (p.TryGetProperty("durationMs", out var duration) && duration.ValueKind != JsonValueKind.Null)
+        {
+            if (duration.ValueKind != JsonValueKind.Number || !duration.TryGetUInt64(out var parsedDuration))
+                return null;
+            durationMs = parsedDuration;
+        }
+
         return new McpServerStartupStatusUpdatedNotification(
             Name: name,
             Status: parsedStatus,
             Error: GetStringOrNull(p, JsonFieldNames.Error),
             Params: p,
-            ThreadId: GetStringOrNull(p, JsonFieldNames.ThreadId));
+            ThreadId: GetStringOrNull(p, JsonFieldNames.ThreadId))
+        {
+            DurationMs = durationMs
+        };
     }
 
     private static ServerRequestResolvedNotification? TryMapServerRequestResolved(JsonElement p)

@@ -14,6 +14,12 @@ internal partial class ListMcpServerStatusParams
 {
 
     /// <summary>
+    /// Return only tools whose `_meta.connector_id` or `_meta.connectorId` equals this ID. Selected servers with no matching tools still appear on the page.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("connectorId")]
+    public string? ConnectorId { get; set; } = default!;
+
+    /// <summary>
     /// Opaque pagination cursor returned by a previous call.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("cursor")]

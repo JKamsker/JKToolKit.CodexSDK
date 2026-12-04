@@ -95,6 +95,7 @@ public sealed class McpServerWrappersTests
                 typed.Detail.Should().Be("toolsAndAuthOnly");
                 typed.ThreadId.Should().Be("thr_1");
                 typed.ServerName.Should().Be("docs");
+                typed.ConnectorId.Should().Be("connector_docs");
                 typed.EnvironmentId.Should().Be("env_docs");
             },
             Result = rawResult
@@ -114,6 +115,7 @@ public sealed class McpServerWrappersTests
             Limit = 10,
             ThreadId = "thr_1",
             ServerName = "docs",
+            ConnectorId = "connector_docs",
             Detail = McpServerStatusDetail.ToolsAndAuthOnly
         });
 

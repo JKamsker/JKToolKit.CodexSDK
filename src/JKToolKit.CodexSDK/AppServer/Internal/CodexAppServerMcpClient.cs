@@ -38,6 +38,7 @@ internal sealed class CodexAppServerMcpClient
                 Detail = options.Detail?.Value,
                 ThreadId = options.ThreadId,
                 ServerName = options.ServerName,
+                ConnectorId = options.ConnectorId,
                 EnvironmentId = options.EnvironmentId
             },
             ct);

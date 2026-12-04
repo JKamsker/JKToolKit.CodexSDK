@@ -29,6 +29,11 @@ public sealed record class McpServerStartupStatusUpdatedNotification : AppServer
     public string? Error { get; }
 
     /// <summary>
+    /// Gets the measured startup duration in milliseconds, or null when unavailable.
+    /// </summary>
+    public ulong? DurationMs { get; init; }
+
+    /// <summary>
     /// Initializes a new instance of <see cref="McpServerStartupStatusUpdatedNotification"/>.
     /// </summary>
     public McpServerStartupStatusUpdatedNotification(

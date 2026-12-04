@@ -1,8 +1,8 @@
 {
   "schemaPath": "external/codex/codex-rs/app-server-protocol/schema/json/codex_app_server_protocol.schemas.json",
-  "schemaByteCount": 793675,
-  "schemaSha256": "b10b8bc4435e24ea060b2b3f5e6126f651f6412f5c94929d3eea742b5b9d1387",
-  "codexCliVersion": "0.173.0",
+  "schemaByteCount": 798175,
+  "schemaSha256": "9a50f1440295bacab3456d16cf2e894ae9cf97fac92b428f96093cf1d4a67078",
+  "codexCliVersion": "0.174.0",
   "codexCliVersionPinPath": "UPSTREAM_CODEX_VERSION.json",
   "codexCliPackageJsonPath": "external/codex/codex-cli/package.json"
 }
