@@ -116,6 +116,9 @@ internal static class CodexAppServerClientConfigRequirementsParser
             AllowBrowserAndComputerUse = GetBoolOrNull(req, "allowBrowserAndComputerUse"),
             AllowAppshots = GetBoolOrNull(req, "allowAppshots"),
             AllowRemoteControl = GetBoolOrNull(req, "allowRemoteControl"),
+            AllowLocal = req.TryGetProperty("allowLocal", out _)
+                ? GetRequiredBool(req, "allowLocal", "config requirements")
+                : true,
             AllowLoginShell = GetBoolOrNull(req, "allowLoginShell"),
             CliAuthCredentialsStore = cliAuthCredentialsStore,
             ChatGptBaseUrl = GetStringOrNull(req, "chatgptBaseUrl"),

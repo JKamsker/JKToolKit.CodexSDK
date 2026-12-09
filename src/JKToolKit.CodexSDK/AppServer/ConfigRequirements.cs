@@ -99,6 +99,11 @@ public sealed record class ConfigRequirements
     public bool? AllowRemoteControl { get; init; }
 
     /// <summary>
+    /// Gets whether managed policy allows local Codex sessions. Defaults to true for older servers.
+    /// </summary>
+    public bool AllowLocal { get; init; } = true;
+
+    /// <summary>
     /// Gets whether login shells are allowed by policy.
     /// </summary>
     public bool? AllowLoginShell { get; init; }

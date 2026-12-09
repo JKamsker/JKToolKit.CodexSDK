@@ -60,6 +60,7 @@ public sealed partial class AppServerResilientTransportCoverageTests
         yield return Case("account/read", c => c.ReadAccountAsync(), "{}", """{"account":null,"requiresOpenaiAuth":true}""");
         yield return Case("account/read", c => c.ReadAccountAsync(new AccountReadOptions { RefreshToken = true }), """{"refreshToken":true}""", """{"account":null,"requiresOpenaiAuth":true}""");
         yield return Case("account/rateLimits/read", c => c.ReadAccountRateLimitsAsync(), "null");
+        yield return Case("account/rateLimits/read", c => c.ReadAccountRateLimitsAsync(new AccountRateLimitsReadOptions { ThreadId = "thread-123" }), """{"threadId":"thread-123"}""");
         yield return Case("account/rateLimits/read", c => c.ReadAccountRateLimitsAsync(new AccountRateLimitsReadOptions { SupportsLunaReserve = true, ExcludeResetCreditDetails = false }), """{"supportsLunaReserve":true,"excludeResetCreditDetails":false}""");
         yield return Case("account/logout", c => c.LogoutAccountAsync(), "null");
         yield return Case("model/list", c => c.ListModelsAsync(), "{}", """{"data":[]}""");
