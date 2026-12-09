@@ -132,13 +132,14 @@ internal sealed partial class CodexAppServerConfigClient
 
     private static object? BuildAccountRateLimitsReadParams(AccountRateLimitsReadOptions options)
     {
-        if (options.SupportsLunaReserve is null && options.ExcludeResetCreditDetails is null)
+        if (options.ThreadId is null && options.SupportsLunaReserve is null && options.ExcludeResetCreditDetails is null)
         {
             return null;
         }
 
         return new UpstreamV2.GetAccountRateLimitsParams
         {
+            ThreadId = options.ThreadId,
             SupportsLunaReserve = options.SupportsLunaReserve,
             ExcludeResetCreditDetails = options.ExcludeResetCreditDetails
         };

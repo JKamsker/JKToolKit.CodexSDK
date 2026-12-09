@@ -8,6 +8,32 @@ namespace JKToolKit.CodexSDK.Tests.Unit;
 
 public sealed class ConfigRequirementsParsingTests
 {
+    [Theory]
+    [InlineData("{}", true)]
+    [InlineData("{\"allowLocal\":true}", true)]
+    [InlineData("{\"allowLocal\":false}", false)]
+    public void ParseConfigRequirementsReadRequirements_ParsesLocalSessionPolicy(string policy, bool expected)
+    {
+        using var document = JsonDocument.Parse("{\"requirements\":" + policy + "}");
+
+        var requirements = CodexAppServerClient.ParseConfigRequirementsReadRequirements(document.RootElement, experimentalApiEnabled: false);
+
+        requirements!.AllowLocal.Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData("null")]
+    [InlineData("\"false\"")]
+    [InlineData("0")]
+    public void ParseConfigRequirementsReadRequirements_RejectsMalformedLocalSessionPolicy(string value)
+    {
+        using var document = JsonDocument.Parse("{\"requirements\":{\"allowLocal\":" + value + "}}");
+
+        var parse = () => CodexAppServerClient.ParseConfigRequirementsReadRequirements(document.RootElement, experimentalApiEnabled: false);
+
+        parse.Should().Throw<InvalidOperationException>().WithMessage("*allowLocal*");
+    }
+
     [Fact]
     public void ParseConfigRequirementsReadRequirements_ParsesManagedProviderAndLoginRequirements()
     {

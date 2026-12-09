@@ -13,14 +13,24 @@ namespace JKToolKit.CodexSDK.Generated.Upstream.AppServer.V2;
 internal partial class SpendControlLimitSnapshot
 {
 
+    /// <summary>
+    /// Decimal amount, or "unlimited" when the provider has no spend cap.
+    /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("limit")]
     public string Limit { get; set; } = default!;
 
+    /// <summary>
+    /// For an unlimited cap this is 100 for compatibility. Ignore it for display and warnings.
+    /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("remainingPercent")]
     public int RemainingPercent { get; set; } = default!;
 
     [System.Text.Json.Serialization.JsonPropertyName("resetsAt")]
     public long ResetsAt { get; set; } = default!;
+
+    [System.Text.Json.Serialization.JsonPropertyName("unit")]
+    [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<SpendControlUnit>))]
+    public SpendControlUnit? Unit { get; set; } = default!;
 
     [System.Text.Json.Serialization.JsonPropertyName("used")]
     public string Used { get; set; } = default!;
