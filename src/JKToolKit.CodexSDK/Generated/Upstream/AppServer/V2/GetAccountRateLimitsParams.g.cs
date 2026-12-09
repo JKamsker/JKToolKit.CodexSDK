@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace JKToolKit.CodexSDK.Generated.Upstream.AppServer.V2;
 
 /// <summary>
-/// Usage-read capabilities of the requesting client, never inferred from its experiment arm.
+/// Provider selection and client capabilities for an account rate-limit read.
 /// </summary>
 [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "11.5.2.0 (Newtonsoft.Json v13.0.0.0)")]
 internal partial class GetAccountRateLimitsParams
@@ -27,6 +27,12 @@ internal partial class GetAccountRateLimitsParams
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("supportsLunaReserve")]
     public bool? SupportsLunaReserve { get; set; } = default!;
+
+    /// <summary>
+    /// Use the loaded thread's provider for this account-wide read. Omit for the default provider.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("threadId")]
+    public string? ThreadId { get; set; } = default!;
 
     private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
 

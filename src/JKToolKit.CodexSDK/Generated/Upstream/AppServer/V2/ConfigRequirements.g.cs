@@ -22,6 +22,12 @@ internal partial class ConfigRequirements
     [System.Text.Json.Serialization.JsonPropertyName("allowBrowserAndComputerUse")]
     public bool? AllowBrowserAndComputerUse { get; set; } = default!;
 
+    /// <summary>
+    /// Whether managed requirements allow local Codex sessions. Defaults to true, including when an older server omits this field.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("allowLocal")]
+    public bool? AllowLocal { get; set; } = true;
+
     [System.Text.Json.Serialization.JsonPropertyName("allowLoginShell")]
     public bool? AllowLoginShell { get; set; } = default!;
 
