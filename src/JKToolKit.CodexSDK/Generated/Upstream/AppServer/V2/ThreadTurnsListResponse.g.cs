@@ -20,7 +20,7 @@ internal partial class ThreadTurnsListResponse
     public string? BackwardsCursor { get; set; } = default!;
 
     [System.Text.Json.Serialization.JsonPropertyName("data")]
-    public System.Collections.Generic.ICollection<Turn> Data { get; set; } = new System.Collections.ObjectModel.Collection<Turn>();
+    public System.Collections.Generic.ICollection<ThreadTurnsListTurn> Data { get; set; } = new System.Collections.ObjectModel.Collection<ThreadTurnsListTurn>();
 
     /// <summary>
     /// Opaque cursor to pass to the next call to continue after the last turn. if None, there are no more turns to return.

@@ -20,7 +20,7 @@ internal partial class ThreadTurnsListParams
     public string? Cursor { get; set; } = default!;
 
     /// <summary>
-    /// How much item detail to include for each returned turn; defaults to summary.
+    /// How much item detail to include for each returned turn; defaults to summary. With experimental API enabled, summary turns can also carry saved metadata.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("itemsView")]
     public ItemsView2? ItemsView { get; set; } = default!;

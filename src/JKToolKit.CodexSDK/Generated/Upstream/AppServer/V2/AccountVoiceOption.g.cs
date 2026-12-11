@@ -13,8 +13,17 @@ namespace JKToolKit.CodexSDK.Generated.Upstream.AppServer.V2;
 internal partial class AccountVoiceOption
 {
 
+    [System.Text.Json.Serialization.JsonPropertyName("accent")]
+    public string? Accent { get; set; } = default!;
+
+    [System.Text.Json.Serialization.JsonPropertyName("description")]
+    public string? Description { get; set; } = default!;
+
     [System.Text.Json.Serialization.JsonPropertyName("name")]
     public string Name { get; set; } = default!;
+
+    [System.Text.Json.Serialization.JsonPropertyName("previewUrl")]
+    public string? PreviewUrl { get; set; } = default!;
 
     [System.Text.Json.Serialization.JsonPropertyName("voice")]
     public string Voice { get; set; } = default!;

@@ -29,6 +29,12 @@ internal partial class McpServerStatus
     [System.Text.Json.Serialization.JsonPropertyName("httpOrigin")]
     public string? HttpOrigin { get; set; } = default!;
 
+    /// <summary>
+    /// Full configured HTTP endpoint URL, including any path and query. Null for stdio. Older servers omit this field.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("httpUrl")]
+    public string? HttpUrl { get; set; } = default!;
+
     [System.Text.Json.Serialization.JsonPropertyName("name")]
     public string Name { get; set; } = default!;
 

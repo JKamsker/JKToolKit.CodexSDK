@@ -47,6 +47,12 @@ internal partial class ConfigRequirements
     // TODO(system.text.json): Add ItemConverterType with enum converter when supported
     public System.Collections.Generic.ICollection<ForcedLoginMethod>? AllowedLoginMethods { get; set; } = default!;
 
+    /// <summary>
+    /// Permitted inference provider IDs. An empty list permits no inference.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("allowedModelProviders")]
+    public System.Collections.Generic.ICollection<string>? AllowedModelProviders { get; set; } = default!;
+
     [System.Text.Json.Serialization.JsonPropertyName("allowedPermissionProfiles")]
     public System.Collections.Generic.IDictionary<string, bool>? AllowedPermissionProfiles { get; set; } = default!;
 

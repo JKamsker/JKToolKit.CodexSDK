@@ -14,6 +14,12 @@ internal partial class Turn
 {
 
     /// <summary>
+    /// Opaque identifier supplied by the caller when starting this turn, if any.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("clientTurnId")]
+    public string? ClientTurnId { get; set; } = default!;
+
+    /// <summary>
     /// Unix timestamp (in seconds) when the turn completed.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("completedAt")]
@@ -29,7 +35,7 @@ internal partial class Turn
     /// Error associated with a failed or interrupted turn.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("error")]
-    public Error? Error { get; set; } = default!;
+    public Error2? Error { get; set; } = default!;
 
     /// <summary>
     /// Identifier for this turn. Codex-generated turn IDs are UUIDv7.
