@@ -14,6 +14,12 @@ namespace JKToolKit.CodexSDK.AppServer;
 public sealed class ThreadResumeOptions
 {
     /// <summary>
+    /// Gets or sets experimental search routing: true requests MCP, false requests native search,
+    /// and null preserves existing routing. Server capabilities and managed policy take precedence.
+    /// </summary>
+    public bool? UseSearchMcp { get; set; }
+
+    /// <summary>
     /// Gets or sets the thread identifier to resume (when resuming by ID).
     /// </summary>
     /// <remarks>

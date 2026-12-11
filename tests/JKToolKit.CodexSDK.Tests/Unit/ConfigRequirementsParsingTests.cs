@@ -9,6 +9,26 @@ namespace JKToolKit.CodexSDK.Tests.Unit;
 public sealed class ConfigRequirementsParsingTests
 {
     [Theory]
+    [InlineData("{}", null)]
+    [InlineData("{\"allowedModelProviders\":null}", null)]
+    [InlineData("{\"allowedModelProviders\":[]}", 0)]
+    [InlineData("{\"allowedModelProviders\":[\"openai\",\"managed\"]}", 2)]
+    public void ParseConfigRequirementsReadRequirements_PreservesProviderAllowList(string policy, int? count)
+    {
+        using var document = JsonDocument.Parse("{\"requirements\":" + policy + "}");
+
+        var requirements = CodexAppServerClient.ParseConfigRequirementsReadRequirements(document.RootElement, experimentalApiEnabled: false);
+
+        if (count is null)
+            requirements!.AllowedModelProviders.Should().BeNull();
+        else
+            requirements!.AllowedModelProviders.Should().HaveCount(count.Value);
+
+        if (count == 2)
+            requirements!.AllowedModelProviders.Should().Equal("openai", "managed");
+    }
+
+    [Theory]
     [InlineData("{}", true)]
     [InlineData("{\"allowLocal\":true}", true)]
     [InlineData("{\"allowLocal\":false}", false)]

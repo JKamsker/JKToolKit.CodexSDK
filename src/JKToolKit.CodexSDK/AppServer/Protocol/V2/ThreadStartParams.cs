@@ -10,6 +10,13 @@ namespace JKToolKit.CodexSDK.AppServer.Protocol.V2;
 public sealed record class ThreadStartParams
 {
     /// <summary>
+    /// Gets the experimental search routing preference, subject to server capabilities and policy.
+    /// </summary>
+    [JsonPropertyName("useSearchMcp")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? UseSearchMcp { get; init; }
+
+    /// <summary>
     /// Gets an optional model identifier.
     /// </summary>
     [JsonPropertyName(JsonFieldNames.Model)]

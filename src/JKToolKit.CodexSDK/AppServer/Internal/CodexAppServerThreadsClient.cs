@@ -30,6 +30,7 @@ internal sealed partial class CodexAppServerThreadsClient
             "thread/start",
             new ThreadStartParams
             {
+                UseSearchMcp = options.UseSearchMcp,
                 Model = options.Model?.Value,
                 ModelProvider = options.ModelProvider,
                 Cwd = options.Cwd,
@@ -103,6 +104,7 @@ internal sealed partial class CodexAppServerThreadsClient
             AppServerMethods.ThreadResume,
             new ThreadResumeParams
             {
+                UseSearchMcp = options.UseSearchMcp,
                 ThreadId = CodexAppServerWireBuilders.BuildThreadIdOrPlaceholder(options.ThreadId),
                 History = history,
                 Path = options.Path,
@@ -365,6 +367,7 @@ internal sealed partial class CodexAppServerThreadsClient
             "thread/fork",
             new ThreadForkParams
             {
+                UseSearchMcp = options.UseSearchMcp,
                 ThreadId = string.IsNullOrWhiteSpace(options.Path)
                     ? CodexAppServerWireBuilders.BuildThreadIdOrPlaceholder(options.ThreadId)
                     : string.Empty,

@@ -15,6 +15,13 @@ namespace JKToolKit.CodexSDK.AppServer.Protocol.V2;
 public sealed record class ThreadResumeParams
 {
     /// <summary>
+    /// Gets the experimental search routing preference, subject to server capabilities and policy.
+    /// </summary>
+    [JsonPropertyName("useSearchMcp")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? UseSearchMcp { get; init; }
+
+    /// <summary>
     /// Gets the thread identifier to resume (when resuming by ID).
     /// </summary>
     [JsonPropertyName(JsonFieldNames.ThreadId)]
