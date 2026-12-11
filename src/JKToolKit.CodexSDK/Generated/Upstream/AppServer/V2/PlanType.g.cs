@@ -57,40 +57,52 @@ internal enum PlanType
     Ent26 = 10,
 
 
+    [System.Runtime.Serialization.EnumMember(Value = @"hc_consumption")]
+    Hc_consumption = 11,
+
+
+    [System.Runtime.Serialization.EnumMember(Value = @"law")]
+    Law = 12,
+
+
+    [System.Runtime.Serialization.EnumMember(Value = @"finserv")]
+    Finserv = 13,
+
+
     [System.Runtime.Serialization.EnumMember(Value = @"enterprise_cbp_automation")]
-    Enterprise_cbp_automation = 11,
+    Enterprise_cbp_automation = 14,
 
 
     [System.Runtime.Serialization.EnumMember(Value = @"enterprise_cbp_usage_based")]
-    Enterprise_cbp_usage_based = 12,
+    Enterprise_cbp_usage_based = 15,
 
 
     [System.Runtime.Serialization.EnumMember(Value = @"enterprise")]
-    Enterprise = 13,
+    Enterprise = 16,
 
 
     [System.Runtime.Serialization.EnumMember(Value = @"edu")]
-    Edu = 14,
+    Edu = 17,
 
 
     [System.Runtime.Serialization.EnumMember(Value = @"edu_plus")]
-    Edu_plus = 15,
+    Edu_plus = 18,
 
 
     [System.Runtime.Serialization.EnumMember(Value = @"edu_pro")]
-    Edu_pro = 16,
+    Edu_pro = 19,
 
 
     [System.Runtime.Serialization.EnumMember(Value = @"sci")]
-    Sci = 17,
+    Sci = 20,
 
 
     [System.Runtime.Serialization.EnumMember(Value = @"sci_plus")]
-    Sci_plus = 18,
+    Sci_plus = 21,
 
 
     [System.Runtime.Serialization.EnumMember(Value = @"unknown")]
-    Unknown = 19,
+    Unknown = 22,
 
 
 }

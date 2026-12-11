@@ -13,6 +13,13 @@ namespace JKToolKit.CodexSDK.AppServer.Protocol.V2;
 public sealed record class ThreadForkParams
 {
     /// <summary>
+    /// Gets the experimental search routing preference, subject to server capabilities and policy.
+    /// </summary>
+    [JsonPropertyName("useSearchMcp")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? UseSearchMcp { get; init; }
+
+    /// <summary>
     /// Gets the thread identifier to fork from (stable).
     /// </summary>
     /// <remarks>

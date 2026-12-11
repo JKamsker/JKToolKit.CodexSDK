@@ -14,6 +14,9 @@ internal static class ExperimentalApiGuards
 
     internal static void ValidateThreadStart(ThreadStartOptions options, bool experimentalApiEnabled)
     {
+        if (!experimentalApiEnabled && options.UseSearchMcp is not null)
+            throw new CodexExperimentalApiRequiredException("thread/start.useSearchMcp");
+
         if (options.Sandbox is not null && !string.IsNullOrWhiteSpace(options.PermissionProfileId))
         {
             throw new ArgumentException("Sandbox and PermissionProfileId cannot both be set.", nameof(options));
@@ -70,6 +73,9 @@ internal static class ExperimentalApiGuards
 
     internal static void ValidateThreadResume(ThreadResumeOptions options, bool experimentalApiEnabled)
     {
+        if (!experimentalApiEnabled && options.UseSearchMcp is not null)
+            throw new CodexExperimentalApiRequiredException("thread/resume.useSearchMcp");
+
         if (options.Sandbox is not null && !string.IsNullOrWhiteSpace(options.PermissionProfileId))
         {
             throw new ArgumentException("Sandbox and PermissionProfileId cannot both be set.", nameof(options));
@@ -111,6 +117,9 @@ internal static class ExperimentalApiGuards
 
     internal static void ValidateThreadFork(ThreadForkOptions options, bool experimentalApiEnabled)
     {
+        if (!experimentalApiEnabled && options.UseSearchMcp is not null)
+            throw new CodexExperimentalApiRequiredException("thread/fork.useSearchMcp");
+
         var hasThreadId = !string.IsNullOrWhiteSpace(options.ThreadId);
         var hasPath = !string.IsNullOrWhiteSpace(options.Path);
 

@@ -99,6 +99,7 @@ internal static class CodexAppServerClientConfigRequirementsParser
         return new ConfigRequirements
         {
             ModelProvider = GetStringOrNull(req, JsonFieldNames.ModelProvider),
+            AllowedModelProviders = GetOptionalStringArray(req, "allowedModelProviders"),
             ModelProviders = ParseJsonMap(req, JsonFieldNames.ModelProviders),
             AllowedLoginMethods = GetOptionalStringArray(req, "allowedLoginMethods"),
             AllowedApprovalPolicies = allowedApprovalPolicyValues?.ToArray(),

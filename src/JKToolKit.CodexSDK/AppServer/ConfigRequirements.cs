@@ -14,6 +14,11 @@ public sealed record class ConfigRequirements
     public string? ModelProvider { get; init; }
 
     /// <summary>
+    /// Gets permitted inference provider ids. Null means unspecified; an empty list permits no inference.
+    /// </summary>
+    public IReadOnlyList<string>? AllowedModelProviders { get; init; }
+
+    /// <summary>
     /// Gets required model-provider definitions keyed by provider id, when present.
     /// </summary>
     public IReadOnlyDictionary<string, JsonElement>? ModelProviders { get; init; }
