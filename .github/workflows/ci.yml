@@ -322,7 +322,7 @@ jobs:
       run: |
         set -euo pipefail
         while IFS= read -r package; do
-          dotnet nuget push "$package" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          dotnet nuget push "$package" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
         done < sdk-packages-to-publish.txt
         for package in nuget-packages/JKToolKit.CodexSDK.Runtime.*.nupkg; do
           dotnet nuget push "$package" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

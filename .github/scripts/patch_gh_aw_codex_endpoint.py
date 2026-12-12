@@ -133,8 +133,12 @@ def insert_runtime_patch(lines: list[str]) -> tuple[list[str], int]:
 def patch_awf_command(line: str) -> tuple[str, bool]:
     if AWF_COMMAND not in line:
         return line, False
+    original = line
+    home_mount = '--mount "${RUNNER_TEMP}/gh-aw/codex-home:${RUNNER_TEMP}/gh-aw/codex-home:rw"'
+    if home_mount not in line:
+        line = line.replace("--env-all ", f"{home_mount} --env-all ", 1)
     if "--exclude-env CODEX_LB_BASE_URL" in line:
-        return line, False
+        return line, line != original
     if "--env-all " not in line:
         raise RuntimeError("Found awf command without --env-all")
     return line.replace(
@@ -266,7 +270,15 @@ def patch_lockfile(path: Path) -> bool:
     # Codex refuses to install its apply_patch helper when CODEX_HOME is under
     # the system temp directory. RUNNER_TEMP is mounted by AWF and lives under
     # the runner workspace. Move configs and log/artifact paths together.
+    # Keep agent artifact paths under /tmp/gh-aw so patch downloads retain their
+    # canonical relative paths. Workflow post-steps stage logs before redaction.
     patched_text = ("\n".join(lines) + "\n").replace(
+        "            /tmp/gh-aw/mcp-config/logs/",
+        "            /tmp/gh-aw/codex-logs/",
+    ).replace(
+        "            ${{ runner.temp }}/gh-aw/codex-home/logs/",
+        "            /tmp/gh-aw/codex-logs/",
+    ).replace(
         "/tmp/gh-aw/mcp-config", "${{ runner.temp }}/gh-aw/codex-home"
     )
     if patched_text == text:

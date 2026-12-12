@@ -26,6 +26,9 @@ Raw `gh aw compile` regenerates `.lock.yml` files without the private endpoint p
 - Moves Codex home, config, and log artifacts to `${{ runner.temp }}/gh-aw/codex-home`.
   Codex 0.150.1 refuses to create its `apply_patch` helper when its home is under
   the system `/tmp` directory. The runner workspace is already mounted in AWF.
+  AWF mounts only this child directory writable, keeping runner tools read-only.
+  Logs are staged under `/tmp/gh-aw/codex-logs` before redaction and upload so
+  safe-output patch artifacts retain their canonical download paths.
   Endpoint redaction also covers the relocated logs before artifact upload.
 
 The workflow source files select `gpt-6.1-sol` explicitly so repository or
