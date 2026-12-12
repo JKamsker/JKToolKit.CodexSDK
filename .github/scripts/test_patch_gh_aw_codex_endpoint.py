@@ -92,6 +92,20 @@ class EndpointEnvironmentTests(unittest.TestCase):
 
 
 class CodexConfigTests(unittest.TestCase):
+    def test_lockfile_relocates_home_and_logs_and_is_idempotent(self) -> None:
+        source = Path(__file__).parents[1] / "workflows" / "codex-sdk-parity-pass.lock.yml"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "workflow.lock.yml"
+            path.write_text(source.read_text().replace(
+                "${{ runner.temp }}/gh-aw/codex-home", "/tmp/gh-aw/mcp-config"
+            ))
+            self.assertTrue(patcher.patch_lockfile(path))
+            result = path.read_text()
+            self.assertNotIn("/tmp/gh-aw/mcp-config", result)
+            self.assertIn("CODEX_HOME: ${{ runner.temp }}/gh-aw/codex-home", result)
+            self.assertIn("${{ runner.temp }}/gh-aw/codex-home/logs/", result)
+            self.assertFalse(patcher.patch_lockfile(path))
+
     def test_adds_medium_reasoning_to_agent_and_detection_configs(self) -> None:
         lines = [
             'cat > "/tmp/gh-aw/mcp-config/config.toml" << GH_AW_CODEX_SHELL_POLICY_EOF',

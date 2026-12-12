@@ -34,6 +34,11 @@ def step_script(workflow: str, name: str, key: str = "run") -> str:
 
 
 class WorkflowShellTests(unittest.TestCase):
+    def test_agent_workflows_can_read_ci_details(self) -> None:
+        for name in ("daily-repo-status", "codex-sdk-parity-pass", "codex-sdk-parity-coderabbit-fix"):
+            source = (WORKFLOWS / f"{name}.md").read_text()
+            self.assertIn("permissions:\n  actions: read\n", source)
+
     def test_dotnet_agents_prepare_a_sandbox_runtime_directory(self) -> None:
         for name in ("codex-sdk-parity-pass", "codex-sdk-parity-coderabbit-fix"):
             source = (WORKFLOWS / f"{name}.md").read_text()

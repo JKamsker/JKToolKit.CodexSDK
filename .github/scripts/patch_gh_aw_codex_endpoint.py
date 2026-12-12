@@ -263,7 +263,12 @@ def patch_lockfile(path: Path) -> bool:
     if REASONING_EFFORT_LINE not in "\n".join(lines):
         raise RuntimeError(f"{path} was not patched; Codex reasoning effort is missing")
 
-    patched_text = "\n".join(lines) + "\n"
+    # Codex refuses to install its apply_patch helper when CODEX_HOME is under
+    # the system temp directory. RUNNER_TEMP is mounted by AWF and lives under
+    # the runner workspace. Move configs and log/artifact paths together.
+    patched_text = ("\n".join(lines) + "\n").replace(
+        "/tmp/gh-aw/mcp-config", "${{ runner.temp }}/gh-aw/codex-home"
+    )
     if patched_text == text:
         return False
     path.write_text(patched_text)

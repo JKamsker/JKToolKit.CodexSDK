@@ -23,6 +23,10 @@ Raw `gh aw compile` regenerates `.lock.yml` files without the private endpoint p
 - Redacts endpoint values from gh-aw artifacts before upload, including detection artifacts.
 - Supplies fallback AI-credit accounting for custom models absent from the pinned AWF catalog.
 - Sets Codex reasoning effort to `medium` in each generated Codex configuration block.
+- Moves Codex home, config, and log artifacts to `${{ runner.temp }}/gh-aw/codex-home`.
+  Codex 0.150.1 refuses to create its `apply_patch` helper when its home is under
+  the system `/tmp` directory. The runner workspace is already mounted in AWF.
+  Endpoint redaction also covers the relocated logs before artifact upload.
 
 The workflow source files select `gpt-6.1-sol` explicitly so repository or
 organization model defaults cannot silently move these automations to a

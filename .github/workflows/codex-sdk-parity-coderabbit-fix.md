@@ -47,6 +47,7 @@ if: >
   )
 
 permissions:
+  actions: read
   contents: read
   pull-requests: read
   issues: read
