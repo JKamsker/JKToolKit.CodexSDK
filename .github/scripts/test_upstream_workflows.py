@@ -34,6 +34,42 @@ def step_script(workflow: str, name: str, key: str = "run") -> str:
 
 
 class WorkflowShellTests(unittest.TestCase):
+    def test_home_mounts_and_artifact_roots(self) -> None:
+        for name in ("daily-repo-status", "codex-sdk-parity-pass", "codex-sdk-parity-coderabbit-fix"):
+            compiled = (WORKFLOWS / f"{name}.lock.yml").read_text()
+            commands = [line for line in compiled.splitlines() if "awf --config" in line]
+            self.assertEqual(2, len(commands))
+            for command in commands:
+                self.assertIn('--mount "${RUNNER_TEMP}/gh-aw:${RUNNER_TEMP}/gh-aw:ro"', command)
+                self.assertIn('--mount "${RUNNER_TEMP}/gh-aw/codex-home:${RUNNER_TEMP}/gh-aw/codex-home:rw"', command)
+            artifact = compiled.split("      - name: Upload agent artifacts\n", 1)[1].split("\n  conclusion:", 1)[0]
+            paths = artifact.split("          path: |\n", 1)[1].split("          if-no-files-found:", 1)[0]
+            paths = [line.strip() for line in paths.splitlines() if line.strip() and not line.strip().startswith("!")]
+            self.assertEqual("/tmp/gh-aw", os.path.commonpath(paths))
+            self.assertIn("/tmp/gh-aw/codex-logs/", paths)
+            self.assertIn("/tmp/gh-aw/aw-*.patch", paths)
+
+    def test_log_staging_copies_logs_and_allows_missing_directory(self) -> None:
+        source = (WORKFLOWS / "codex-sdk-parity-pass.md").read_text()
+        script = textwrap.dedent(source.split("  - name: Stage Codex logs\n", 1)[1]
+                                 .split("    run: |\n", 1)[1].split("\n  - name:", 1)[0])
+        destination = self.root / "staged-logs"
+        script = script.replace("/tmp/gh-aw/codex-logs", str(destination))
+        result = self.run_script(script, RUNNER_TEMP=str(self.root))
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertFalse(destination.exists())
+        log = self.root / "gh-aw/codex-home/logs/agent.log"
+        log.parent.mkdir(parents=True)
+        log.write_text("diagnostic")
+        result = self.run_script(script, RUNNER_TEMP=str(self.root))
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual("diagnostic", (destination / "agent.log").read_text())
+
+    def test_agent_workflows_can_read_ci_details(self) -> None:
+        for name in ("daily-repo-status", "codex-sdk-parity-pass", "codex-sdk-parity-coderabbit-fix"):
+            source = (WORKFLOWS / f"{name}.md").read_text()
+            self.assertIn("permissions:\n  actions: read\n", source)
+
     def test_dotnet_agents_prepare_a_sandbox_runtime_directory(self) -> None:
         for name in ("codex-sdk-parity-pass", "codex-sdk-parity-coderabbit-fix"):
             source = (WORKFLOWS / f"{name}.md").read_text()

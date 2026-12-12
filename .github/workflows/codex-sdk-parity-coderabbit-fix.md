@@ -47,6 +47,7 @@ if: >
   )
 
 permissions:
+  actions: read
   contents: read
   pull-requests: read
   issues: read
@@ -158,6 +159,14 @@ post-steps:
   - name: Test before CodeRabbit safe output
     if: steps.coderabbit-validation-guard.outputs.should_validate == 'true'
     run: dotnet test JKToolKit.CodexSDK.sln --configuration Release --no-build
+
+  - name: Stage Codex logs
+    if: always()
+    run: |
+      if [ -d "${RUNNER_TEMP}/gh-aw/codex-home/logs" ]; then
+        mkdir -p /tmp/gh-aw/codex-logs
+        cp -a "${RUNNER_TEMP}/gh-aw/codex-home/logs/." /tmp/gh-aw/codex-logs/
+      fi
 
   - name: Redact Codex endpoint artifacts
     if: always()

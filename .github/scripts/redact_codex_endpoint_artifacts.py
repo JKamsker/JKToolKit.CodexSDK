@@ -59,6 +59,8 @@ def main() -> int:
         return 0
 
     roots = [Path(arg) for arg in sys.argv[1:]] or [Path("/tmp/gh-aw")]
+    if not sys.argv[1:] and os.environ.get("RUNNER_TEMP"):
+        roots.append(Path(os.environ["RUNNER_TEMP"]) / "gh-aw" / "codex-home")
     redacted_count = sum(redact_tree(root, needles) for root in roots)
     print(f"Redacted Codex endpoint artifacts: {redacted_count} file(s)")
     return 0

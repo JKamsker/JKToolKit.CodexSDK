@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   issues: read
   pull-requests: read
@@ -40,6 +41,14 @@ model: gpt-6.1-sol
 max-ai-credits: 2000
 
 post-steps:
+  - name: Stage Codex logs
+    if: always()
+    run: |
+      if [ -d "${RUNNER_TEMP}/gh-aw/codex-home/logs" ]; then
+        mkdir -p /tmp/gh-aw/codex-logs
+        cp -a "${RUNNER_TEMP}/gh-aw/codex-home/logs/." /tmp/gh-aw/codex-logs/
+      fi
+
   - name: Redact Codex endpoint artifacts
     if: always()
     env:

@@ -278,6 +278,8 @@ jobs:
     needs: [automation-tests, changes, build-and-test, coverage, runtime-packages, runtime-smoke]
     if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))) && needs.automation-tests.result == 'success' && needs.changes.outputs.package_changed == 'true' && needs.build-and-test.result == 'success' && needs.coverage.result == 'success' && needs.runtime-packages.result == 'success' && needs.runtime-smoke.result == 'success'
     runs-on: ubuntu-latest
+    env:
+      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
     steps:
     - name: Checkout release verification script
       uses: actions/checkout@v4
@@ -308,6 +310,7 @@ jobs:
       run: python3 .github/scripts/verify_sdk_release.py --packages nuget-packages --version "$SDK_VERSION" --output sdk-packages-to-publish.txt
 
     - name: Get Secrets
+      if: env.NUGET_API_KEY == ''
       uses: bitwarden/sm-action@v2
       with:
         access_token: ${{ secrets.BW_ACCESS_TOKEN }}

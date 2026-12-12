@@ -8,6 +8,11 @@
 - `GH_AW_GITHUB_TOKEN` is optional. Configure a repository-owner token with repository and workflow access when owner attribution is needed. The same selection is used for PR creation, merge, and repair dispatch.
 - `OPENAI_API_KEY` and `CODEX_LB_BASE_URL` are used by the parity agent workflow.
 - `BW_ACCESS_TOKEN` lets post-merge CI retrieve the NuGet API key without storing it in the repository.
+- A repository `NUGET_API_KEY` secret overrides the Bitwarden key. Use a valid
+  publishing key scoped to `JKToolKit.CodexSDK*`; NuGet HTTP 403 means the key
+  has expired, is invalid, or lacks permission. After rotating the key, dispatch
+  CI on the default branch with `publish=true` and the merged `release_sha`.
+  Identical packages are skipped so a partially published release can resume.
 
 Never print or copy secret values into workflow logs. Configure them with `gh secret set` or the GitHub repository settings.
 

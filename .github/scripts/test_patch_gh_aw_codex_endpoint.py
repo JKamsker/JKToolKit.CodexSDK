@@ -92,6 +92,20 @@ class EndpointEnvironmentTests(unittest.TestCase):
 
 
 class CodexConfigTests(unittest.TestCase):
+    def test_lockfile_relocates_home_and_logs_and_is_idempotent(self) -> None:
+        source = Path(__file__).parents[1] / "workflows" / "codex-sdk-parity-pass.lock.yml"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "workflow.lock.yml"
+            path.write_text(source.read_text().replace(
+                "${{ runner.temp }}/gh-aw/codex-home", "/tmp/gh-aw/mcp-config"
+            ))
+            self.assertTrue(patcher.patch_lockfile(path))
+            result = path.read_text()
+            self.assertNotIn("/tmp/gh-aw/mcp-config", result)
+            self.assertIn("CODEX_HOME: ${{ runner.temp }}/gh-aw/codex-home", result)
+            self.assertIn("            /tmp/gh-aw/codex-logs/", result)
+            self.assertFalse(patcher.patch_lockfile(path))
+
     def test_adds_medium_reasoning_to_agent_and_detection_configs(self) -> None:
         lines = [
             'cat > "/tmp/gh-aw/mcp-config/config.toml" << GH_AW_CODEX_SHELL_POLICY_EOF',
@@ -115,6 +129,15 @@ class ReasoningOverrideTests(unittest.TestCase):
 
 
 class AWFCommandTests(unittest.TestCase):
+    def test_existing_endpoint_patch_gets_writable_home_without_duplicate_mount(self):
+        line = ('awf --config file --mount "${RUNNER_TEMP}/gh-aw:${RUNNER_TEMP}/gh-aw:ro" '
+                '--env-all --exclude-env CODEX_LB_BASE_URL --skip-pull')
+        result, changed = patcher.patch_awf_command(line)
+        self.assertTrue(changed)
+        self.assertIn('--mount "${RUNNER_TEMP}/gh-aw:${RUNNER_TEMP}/gh-aw:ro"', result)
+        self.assertIn('--mount "${RUNNER_TEMP}/gh-aw/codex-home:${RUNNER_TEMP}/gh-aw/codex-home:rw"', result)
+        self.assertEqual((result, False), patcher.patch_awf_command(result))
+
     def test_excludes_endpoint_secret_from_agent_environment(self) -> None:
         line = f"{patcher.AWF_COMMAND} file --env-all --skip-pull"
 
