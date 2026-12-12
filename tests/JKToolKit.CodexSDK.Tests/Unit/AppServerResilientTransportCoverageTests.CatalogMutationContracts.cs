@@ -16,6 +16,44 @@ public sealed partial class AppServerResilientTransportCoverageTests
         """)!.AsObject();
 
     [Theory]
+    [InlineData("gpt-6.3-astra", true, true)]
+    [InlineData("gpt-6.3-astra", false, false)]
+    [InlineData("openai.gpt-6.3-astra", false, false)]
+    [InlineData("global.openai.gpt-6.3-astra", false, false)]
+    [InlineData("us.openai.gpt-6.3-astra", false, false)]
+    public async Task CatalogMutation_Astra63PreservesProviderSpecificCapabilities(string modelId, bool audio, bool persistent)
+    {
+        var model = CatalogModel();
+        model["id"] = modelId;
+        model["model"] = modelId;
+        model["displayName"] = "GPT-6.3 Astra";
+        model["hidden"] = false;
+        model["isDefault"] = true;
+        model["defaultReasoningEffort"] = "low";
+        var modalities = audio ? new[] { "text", "image", "audio" } : new[] { "text", "image" };
+        var efforts = new List<string> { "low", "medium", "high", "xhigh", "max", "ultra" };
+        if (persistent)
+            efforts.Add("persistent");
+        model["inputModalities"] = JsonSerializer.SerializeToNode(modalities);
+        model["supportedReasoningEfforts"] = JsonSerializer.SerializeToNode(
+            efforts.Select(effort => new { reasoningEffort = effort, description = effort }));
+        var rpc = new RecordingRpc(new JsonObject { ["data"] = new JsonArray(model) }.ToJsonString());
+        await using var client = await ResilientCodexAppServerClient.StartAsync(new Factory(rpc));
+
+        var actual = (await client.ListModelsAsync()).Data.Should().ContainSingle().Subject;
+
+        actual.Id.Should().Be(modelId);
+        actual.Model.Should().Be(modelId);
+        actual.DisplayName.Should().Be("GPT-6.3 Astra");
+        actual.IsDefault.Should().BeTrue();
+        actual.Hidden.Should().BeFalse();
+        actual.DefaultReasoningEffort.Should().Be("low");
+        actual.InputModalities.Should().Equal(modalities);
+        actual.SupportedReasoningEfforts.Select(effort => effort.ReasoningEffort).Should().Equal(efforts);
+        JsonElement.DeepEquals(actual.Raw, JsonSerializer.SerializeToElement(model)).Should().BeTrue();
+    }
+
+    [Theory]
     [InlineData(true)]
     [InlineData(false)]
     public async Task CatalogMutation_ModelMetadataPreservesIndependentNamesFlagsAndCapabilities(bool flag)
