@@ -40,7 +40,7 @@ public sealed class HandwrittenWireDtoContractTests
     [InlineData(typeof(SkillsRemoteWriteResponse), """{"id":"skill-1","name":"review","path":"/workspace/skills/review","future":{"updated":true}}""")]
     [InlineData(typeof(SkillsConfigWriteResponse), """{"effectiveEnabled":false,"future":{"scope":"workspace"}}""")]
     [InlineData(typeof(ThreadRollbackResponse), """{"thread":{"id":"thread-1","turns":[]},"future":{"removedTurns":2}}""")]
-    [InlineData(typeof(ThreadResumeResponse), """{"thread":{"id":"thread-1"},"turnsBackwardsCursor":"turn-page-2","itemsBackwardsCursor":"item-page-2","future":{"resumed":true}}""")]
+    [InlineData(typeof(ThreadResumeResponse), """{"thread":{"id":"thread-1"},"turnsBackwardsCursor":"turn-page-2","itemsBackwardsCursor":"item-page-2","itemsRevision":"opaque-revision","future":{"resumed":true}}""")]
     [InlineData(typeof(ThreadArchiveResponse), """{"future":{"archived":true}}""")]
     [InlineData(typeof(ThreadCompactStartResponse), """{"future":{"scheduled":true}}""")]
     [InlineData(typeof(ThreadBackgroundTerminalsCleanResponse), """{"future":{"terminated":2}}""")]

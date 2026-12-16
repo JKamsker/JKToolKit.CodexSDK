@@ -70,6 +70,12 @@ public sealed record class ThreadResumeResponse
     public string? ItemsBackwardsCursor { get; init; }
 
     /// <summary>
+    /// Gets the opaque persisted-item revision, when available. Null cannot establish cache validity.
+    /// </summary>
+    [JsonPropertyName(JsonFieldNames.ItemsRevision)]
+    public string? ItemsRevision { get; init; }
+
+    /// <summary>
     /// Gets additional unmodeled properties for forward compatibility.
     /// </summary>
     [JsonExtensionData]

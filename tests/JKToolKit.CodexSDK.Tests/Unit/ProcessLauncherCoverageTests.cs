@@ -21,7 +21,7 @@ public sealed class ProcessLauncherCoverageTests
     [InlineData("resume", false, "prompt α")]
     [InlineData("review", false, "prompt α")]
     [InlineData("start", true, "payload β")]
-    [InlineData("resume", true, "")]
+    [InlineData("resume", true, "payload β")]
     public async Task LaunchModes_WriteExactStdinAndClose(string operation, bool argumentMode, string expected)
     {
         using var process = await LaunchAsync(Launcher(), operation, argumentMode);

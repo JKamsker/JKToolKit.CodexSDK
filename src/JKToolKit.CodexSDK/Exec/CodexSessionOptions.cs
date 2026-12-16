@@ -125,9 +125,8 @@ public partial class CodexSessionOptions
     /// </summary>
     /// <remarks>
     /// This is only valid when <see cref="PromptArgument"/> is set.
-    /// For new-session start, the SDK writes this payload verbatim without appending a trailing newline.
-    /// For resume with <see cref="PromptArgument"/>, upstream currently ignores separate stdin payload,
-    /// so the SDK suppresses it for parity.
+    /// The SDK writes this payload verbatim without appending a trailing newline, including on resume.
+    /// Codex CLI 0.178.0 and later append piped stdin to an explicit resume prompt as a stdin context block.
     /// </remarks>
     public string? StdinPayload { get; set; }
 
@@ -492,7 +491,7 @@ public partial class CodexSessionOptions
     internal bool HasExplicitReasoningEffortOverride => _reasoningEffortOverrideExplicitlySet;
     internal string CommandPromptToken => UsesPromptArgumentMode ? _promptArgument! : "-";
     internal string? StandardInputPayload => UsesPromptArgumentMode ? StdinPayload : _prompt;
-    internal string? ResumeStandardInputPayload => UsesPromptArgumentMode ? null : _prompt;
+    internal string? ResumeStandardInputPayload => StandardInputPayload;
 
     internal bool RequestsEphemeralSession => CodexExecOptionHelpers.RequestsEphemeralSession(_additionalOptions);
 

@@ -282,11 +282,6 @@ public sealed class CodexProcessLauncher : ICodexProcessLauncher
 
             if (options.UsesPromptArgumentMode)
             {
-                if (options.StdinPayload is not null)
-                {
-                    _logger.LogDebug("Ignoring resume StdinPayload because resume prompt-argument mode does not consume separate stdin payload upstream.");
-                }
-
                 await CodexProcessLauncherIo.WriteOptionalStdinPayloadAndCloseStdinAsync(process, options.ResumeStandardInputPayload, _logger, cancellationToken);
             }
             else
