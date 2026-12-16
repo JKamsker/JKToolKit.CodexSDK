@@ -50,6 +50,14 @@ internal partial class ThreadResumeResponse
     [System.Text.Json.Serialization.JsonPropertyName("itemsBackwardsCursor")]
     public string? ItemsBackwardsCursor { get; set; } = default!;
 
+    /// <summary>
+    /// Opaque revision of the thread's persisted items.
+    /// <br/>
+    /// <br/>See `thread/turns/list` for when you can reuse item pages across resume.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("itemsRevision")]
+    public string? ItemsRevision { get; set; } = default!;
+
     [System.Text.Json.Serialization.JsonPropertyName("model")]
     public string Model { get; set; } = default!;
 

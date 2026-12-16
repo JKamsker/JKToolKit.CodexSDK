@@ -16,8 +16,17 @@ internal partial class AccountSessionWorkspace
     [System.Text.Json.Serialization.JsonPropertyName("accountId")]
     public string AccountId { get; set; } = default!;
 
+    [System.Text.Json.Serialization.JsonPropertyName("canAccessWithSession")]
+    public bool? CanAccessWithSession { get; set; } = default!;
+
     [System.Text.Json.Serialization.JsonPropertyName("imageUrl")]
     public string? ImageUrl { get; set; } = default!;
+
+    [System.Text.Json.Serialization.JsonPropertyName("isDeactivated")]
+    public bool? IsDeactivated { get; set; } = false;
+
+    [System.Text.Json.Serialization.JsonPropertyName("isFedrampCompliantWorkspace")]
+    public bool? IsFedrampCompliantWorkspace { get; set; } = false;
 
     [System.Text.Json.Serialization.JsonPropertyName("kind")]
     public Kind? Kind { get; set; } = default!;

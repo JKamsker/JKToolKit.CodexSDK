@@ -13,8 +13,8 @@ namespace JKToolKit.CodexSDK.Generated.Upstream.AppServer.V2;
 internal enum ThreadTurnMetadataRecordType
 {
 
-    [System.Runtime.Serialization.EnumMember(Value = @"steer")]
-    Steer = 0,
+    [System.Runtime.Serialization.EnumMember(Value = @"fileEdits")]
+    FileEdits = 0,
 
 
 }
