@@ -59,7 +59,10 @@ internal static class CodexAppServerClientThreadResponseParsers
             activePermissionProfile,
             initialTurnsPage,
             turnsBackwardsCursor,
-            itemsBackwardsCursor);
+            itemsBackwardsCursor)
+        {
+            ItemsRevision = GetStringOrNull(result, JsonFieldNames.ItemsRevision)
+        };
     }
 
     private static CodexTurnsPage? ParseTurnsPage(JsonElement result, string propertyName)

@@ -71,6 +71,12 @@ await using var session = await client.StartSessionAsync(options);
 
 Use `Prompt` when you intentionally want the older `codex exec -` workflow.
 
+With Codex CLI 0.178.0 or later, the same `PromptArgument` and `StdinPayload`
+combination also works with `ResumeSessionAsync`: the CLI appends the piped
+content as a `<stdin>` context block. The SDK writes the payload verbatim and
+closes stdin before waiting for output. An omitted payload still closes stdin;
+older runtimes may ignore the separate resume payload.
+
 ## Structured Outputs (JSON to DTO)
 
 Constrain the final assistant message to a JSON Schema and deserialize the result into a DTO:

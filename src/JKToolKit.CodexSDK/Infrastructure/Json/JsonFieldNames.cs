@@ -102,6 +102,7 @@ internal static class JsonFieldNames
     public const string ItemId = "itemId";
     public const string Items = "items";
     public const string ItemsBackwardsCursor = "itemsBackwardsCursor";
+    public const string ItemsRevision = "itemsRevision";
     public const string ItemType = "itemType";
     public const string Jsonrpc = "jsonrpc";
     public const string Key = "key";

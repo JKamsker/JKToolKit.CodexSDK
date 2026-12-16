@@ -55,7 +55,7 @@ public sealed class ExecOptionBoundaryTests
         options.Validate();
         Assert.Equal("argument", options.CommandPromptToken);
         Assert.Equal("payload", options.StandardInputPayload);
-        Assert.Null(options.ResumeStandardInputPayload);
+        Assert.Equal("payload", options.ResumeStandardInputPayload);
         var clone = options.Clone();
         Assert.Equal("argument", clone.PromptArgument);
         Assert.Equal("payload", clone.StdinPayload);

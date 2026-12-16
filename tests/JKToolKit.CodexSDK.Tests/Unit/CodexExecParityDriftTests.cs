@@ -213,7 +213,7 @@ public sealed class CodexExecParityDriftTests
     }
 
     [Fact]
-    public void SessionOptions_ResumePayload_IgnoresStdinPayload_InPromptArgumentMode()
+    public void SessionOptions_ResumePayload_PreservesStdinPayload_InPromptArgumentMode()
     {
         var workingDirectory = CreateTempDirectory();
         try
@@ -226,7 +226,7 @@ public sealed class CodexExecParityDriftTests
             };
 
             options.StandardInputPayload.Should().Be("stdin payload");
-            options.ResumeStandardInputPayload.Should().BeNull();
+            options.ResumeStandardInputPayload.Should().Be("stdin payload");
         }
         finally
         {

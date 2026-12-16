@@ -64,6 +64,9 @@ public sealed class TurnStartOptions
     /// </summary>
     /// <remarks>
     /// This field is gated behind app-server experimental API capabilities in newer upstream Codex builds.
+    /// Reserved identity keys remain protected. At turn start, <c>ws_request_header_oai_client_session</c>
+    /// supplies top-level client-session attribution on eligible Responses API WebSocket requests.
+    /// If both metadata maps supply that key, the patch value wins.
     /// </remarks>
     public IReadOnlyDictionary<string, string>? ResponsesApiClientMetadata { get; set; }
 

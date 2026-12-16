@@ -94,6 +94,12 @@ public sealed record class CodexThread
     public string? ItemsBackwardsCursor { get; }
 
     /// <summary>
+    /// Gets the opaque persisted-item revision returned on resume, when available.
+    /// Reusing saved item pages requires matching non-null revisions before reads and after reads and resume.
+    /// </summary>
+    public string? ItemsRevision { get; init; }
+
+    /// <summary>
     /// Gets the raw JSON payload for the lifecycle response.
     /// </summary>
     public JsonElement Raw { get; }

@@ -23,6 +23,16 @@ internal partial class ThreadTurnsListResponse
     public System.Collections.Generic.ICollection<ThreadTurnsListTurn> Data { get; set; } = new System.Collections.ObjectModel.Collection<ThreadTurnsListTurn>();
 
     /// <summary>
+    /// Opaque revision of the thread's persisted items. Available on `notLoaded` pages and eligible local experimental `summary` pages.
+    /// <br/>
+    /// <br/>To reuse item pages across `thread/resume`, read this revision before fetching the items and again after both the item reads and resume finish. All three revisions, including the one returned by `thread/resume`, must be non-null and equal.
+    /// <br/>
+    /// <br/>The same check permits reusing completed turns' summary items and saved records. Finish metadata continuations before the last read. Use fresh turn headers and cursors, and reuse records only for turns that remain completed. Require the same ordered turn IDs and output options.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("itemsRevision")]
+    public string? ItemsRevision { get; set; } = default!;
+
+    /// <summary>
     /// Opaque cursor to pass to the next call to continue after the last turn. if None, there are no more turns to return.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("nextCursor")]

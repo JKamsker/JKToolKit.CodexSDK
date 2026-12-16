@@ -141,7 +141,7 @@ public sealed class StructuredOutputBehaviorTests
         var result = await client.RunStructuredWithRetryAsync<Answer>(options, new CodexStructuredRetryOptions { RetryPromptFactory = _ => "repair" });
         Assert.Equal("fixed", result.Value.Text);
         Assert.Equal("repair", client.Calls[1].Options.PromptArgument);
-        Assert.Null(client.Calls[1].Options.ResumeStandardInputPayload);
+        Assert.Equal("separate context", client.Calls[1].Options.ResumeStandardInputPayload);
         Assert.Equal("original", options.PromptArgument);
         Assert.Equal("separate context", options.StdinPayload);
     }

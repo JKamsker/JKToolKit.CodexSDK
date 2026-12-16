@@ -180,6 +180,21 @@ public sealed class ThreadApiParsingTests
         result.InitialTurnsPage.BackwardsCursor.Should().Be("prev_1");
     }
 
+    [Theory]
+    [InlineData("{}", null)]
+    [InlineData("""{"itemsRevision":null}""", null)]
+    [InlineData("""{"itemsRevision":"opaque-revision"}""", "opaque-revision")]
+    public void ParseLifecycleThread_PreservesOptionalItemsRevision(string properties, string? expected)
+    {
+        using var doc = JsonDocument.Parse(properties);
+
+        var result = CodexAppServerClientThreadResponseParsers.ParseLifecycleThread(doc.RootElement, "t_resumed");
+        var response = JsonSerializer.Deserialize<ThreadResumeResponse>(properties);
+
+        result.ItemsRevision.Should().Be(expected);
+        response!.ItemsRevision.Should().Be(expected);
+    }
+
     [Fact]
     public void ParseLifecycleThread_ParsesStableBackwardsCursors()
     {
