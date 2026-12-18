@@ -73,6 +73,19 @@ internal static class CodexAppServerClientConfigRequirementsParser
             ? GetOptionalStringArray(req, "allowedPermissions")
             : allowedPermissionProfiles.Keys.ToArray();
 
+        var workspaceAnnouncements = TryGetArray(req, "workspaceAnnouncements") is { } announcements
+            ? announcements.EnumerateArray()
+                .Where(static item => item.ValueKind == JsonValueKind.Object)
+                .Select(static item => new WorkspaceAnnouncement
+                {
+                    Id = GetStringOrNull(item, "id") ?? string.Empty,
+                    Message = GetStringOrNull(item, "message") ?? string.Empty,
+                    Title = GetStringOrNull(item, "title"),
+                    ButtonLabel = GetStringOrNull(item, "buttonLabel")
+                })
+                .ToArray()
+            : null;
+
         CodexResidencyRequirement? residency = null;
         if (CodexResidencyRequirement.TryParse(GetStringOrNull(req, "enforceResidency"), out var r))
         {
@@ -98,6 +111,7 @@ internal static class CodexAppServerClientConfigRequirementsParser
 
         return new ConfigRequirements
         {
+            WorkspaceAnnouncements = workspaceAnnouncements,
             ModelProvider = GetStringOrNull(req, JsonFieldNames.ModelProvider),
             AllowedModelProviders = GetOptionalStringArray(req, "allowedModelProviders"),
             ModelProviders = ParseJsonMap(req, JsonFieldNames.ModelProviders),

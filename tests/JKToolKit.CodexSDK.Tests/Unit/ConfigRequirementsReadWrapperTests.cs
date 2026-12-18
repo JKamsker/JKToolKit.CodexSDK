@@ -19,6 +19,11 @@ public sealed class ConfigRequirementsReadWrapperTests
             requirements = new
             {
                 allowedApprovalPolicies = new[] { "never" },
+                workspaceAnnouncements = new[]
+                {
+                    new { id = "first", message = "Read this", title = (string?)"Notice", buttonLabel = (string?)"Dismiss" },
+                    new { id = "second", message = "Then this", title = (string?)null, buttonLabel = (string?)null }
+                },
                 browserUse = new
                 {
                     extension = new
@@ -53,6 +58,12 @@ public sealed class ConfigRequirementsReadWrapperTests
         result.Requirements.BrowserUse!.Extension!.RequestHeaders.Should().ContainSingle();
         result.Requirements.BrowserUse.Extension.RequestHeaders![0].Name.Should().Be("x-browser-agent");
         result.Requirements.BrowserUse.Extension.RequestHeaders[0].Value.Should().Be("Codex/{{session_id}}");
+        result.Requirements.WorkspaceAnnouncements.Should().HaveCount(2);
+        result.Requirements.WorkspaceAnnouncements![0].Id.Should().Be("first");
+        result.Requirements.WorkspaceAnnouncements[0].Title.Should().Be("Notice");
+        result.Requirements.WorkspaceAnnouncements[0].ButtonLabel.Should().Be("Dismiss");
+        result.Requirements.WorkspaceAnnouncements[1].Id.Should().Be("second");
+        result.Requirements.WorkspaceAnnouncements[1].Title.Should().BeNull();
     }
 
     [Fact]
