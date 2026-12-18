@@ -128,6 +128,12 @@ internal partial class ConfigRequirements
     [System.Text.Json.Serialization.JsonPropertyName("sqliteHome")]
     public string? SqliteHome { get; set; } = default!;
 
+    /// <summary>
+    /// Managed workspace announcements in display order.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("workspaceAnnouncements")]
+    public System.Collections.Generic.ICollection<WorkspaceAnnouncement>? WorkspaceAnnouncements { get; set; } = default!;
+
     private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
 
     [System.Text.Json.Serialization.JsonExtensionData]

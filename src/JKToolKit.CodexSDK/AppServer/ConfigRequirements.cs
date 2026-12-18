@@ -9,6 +9,11 @@ namespace JKToolKit.CodexSDK.AppServer;
 public sealed record class ConfigRequirements
 {
     /// <summary>
+    /// Gets managed workspace announcements in display order, when present.
+    /// </summary>
+    public IReadOnlyList<WorkspaceAnnouncement>? WorkspaceAnnouncements { get; init; }
+
+    /// <summary>
     /// Gets the exact model provider required by managed policy, when present.
     /// </summary>
     public string? ModelProvider { get; init; }
@@ -208,6 +213,32 @@ public sealed record class ConfigRequirements
     /// Gets the raw JSON requirements payload.
     /// </summary>
     public required JsonElement Raw { get; init; }
+}
+
+/// <summary>
+/// Represents a managed announcement shown in a workspace.
+/// </summary>
+public sealed record class WorkspaceAnnouncement
+{
+    /// <summary>
+    /// Gets the stable announcement identifier.
+    /// </summary>
+    public required string Id { get; init; }
+
+    /// <summary>
+    /// Gets the announcement message.
+    /// </summary>
+    public required string Message { get; init; }
+
+    /// <summary>
+    /// Gets the optional announcement title.
+    /// </summary>
+    public string? Title { get; init; }
+
+    /// <summary>
+    /// Gets the optional dismiss button label.
+    /// </summary>
+    public string? ButtonLabel { get; init; }
 }
 
 /// <summary>
