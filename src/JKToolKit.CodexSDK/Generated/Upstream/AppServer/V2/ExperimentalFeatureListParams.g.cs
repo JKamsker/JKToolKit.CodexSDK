@@ -14,6 +14,12 @@ internal partial class ExperimentalFeatureListParams
 {
 
     /// <summary>
+    /// Return this page in `states` instead of `data`, keeping any display text.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("compact")]
+    public bool? Compact { get; set; } = default!;
+
+    /// <summary>
     /// Opaque pagination cursor returned by a previous call.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("cursor")]
@@ -24,6 +30,12 @@ internal partial class ExperimentalFeatureListParams
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("limit")]
     public int? Limit { get; set; } = default!;
+
+    /// <summary>
+    /// Restrict the catalog to these names before pagination. Unknown names are ignored.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("names")]
+    public System.Collections.Generic.ICollection<string>? Names { get; set; } = default!;
 
     /// <summary>
     /// Optional loaded thread id. Pass this when showing feature state for an existing thread so enablement is computed from that thread's refreshed config, including project-local config for the thread's cwd.

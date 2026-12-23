@@ -13,6 +13,9 @@ namespace JKToolKit.CodexSDK.Generated.Upstream.AppServer.V2;
 internal partial class ExperimentalFeatureListResponse
 {
 
+    /// <summary>
+    /// Full feature records, empty in compact mode.
+    /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("data")]
     public System.Collections.Generic.ICollection<ExperimentalFeature> Data { get; set; } = new System.Collections.ObjectModel.Collection<ExperimentalFeature>();
 
@@ -21,6 +24,12 @@ internal partial class ExperimentalFeatureListResponse
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("nextCursor")]
     public string? NextCursor { get; set; } = default!;
+
+    /// <summary>
+    /// Compact rows in catalog order. Omitted for a regular or empty page.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("states")]
+    public System.Collections.Generic.ICollection<ExperimentalFeatureState>? States { get; set; } = default!;
 
     private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
 

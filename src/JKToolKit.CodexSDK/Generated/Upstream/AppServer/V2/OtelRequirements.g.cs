@@ -40,6 +40,9 @@ internal partial class OtelRequirements
     [System.Text.Json.Serialization.JsonPropertyName("metrics_exporter")]
     public Metrics_exporter? Metrics_exporter { get; set; } = default!;
 
+    [System.Text.Json.Serialization.JsonPropertyName("resource_attributes")]
+    public System.Collections.Generic.IDictionary<string, string>? Resource_attributes { get; set; } = default!;
+
     [System.Text.Json.Serialization.JsonPropertyName("span_attributes")]
     public System.Collections.Generic.IDictionary<string, string>? Span_attributes { get; set; } = default!;
 

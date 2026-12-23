@@ -19,6 +19,12 @@ internal partial class ConfigReadParams
     [System.Text.Json.Serialization.JsonPropertyName("cwd")]
     public string? Cwd { get; set; } = default!;
 
+    /// <summary>
+    /// Return an empty `origins` map when only the configuration values are needed.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("excludeOrigins")]
+    public bool? ExcludeOrigins { get; set; } = default!;
+
     [System.Text.Json.Serialization.JsonPropertyName("includeLayers")]
     public bool? IncludeLayers { get; set; } = default!;
 
