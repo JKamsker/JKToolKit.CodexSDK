@@ -118,7 +118,21 @@ public sealed class TurnStartParamsSerializationTests
             },
             CodexAppServerClient.CreateDefaultSerializerOptions());
 
-        transient.Should().NotContain("\"retain\"");
+        transient.Should().NotContain("\"retain\"").And.NotContain("\"kind\"");
+    }
+
+    [Theory]
+    [InlineData(FunctionCallOutputKind.ToolResult, "toolResult")]
+    [InlineData(FunctionCallOutputKind.Delegation, "delegation")]
+    [InlineData(FunctionCallOutputKind.Automation, "automation")]
+    public void Serialize_WritesToolOutputClassification(FunctionCallOutputKind kind, string expected)
+    {
+        var output = TurnToolOutput.Text("tool", "result");
+        output.Kind = kind;
+
+        var json = JsonSerializer.SerializeToElement(output, CodexAppServerClient.CreateDefaultSerializerOptions());
+
+        json.GetProperty("kind").GetString().Should().Be(expected);
     }
 
     [Fact]

@@ -334,6 +334,12 @@ internal sealed class CodexAppServerTurnsClient
         {
             throw new ArgumentException("ToolOutput.Output must be a string or an array of content items.", nameof(options));
         }
+
+        if (options.ToolOutput.Kind is FunctionCallOutputKind.Delegation or FunctionCallOutputKind.Automation &&
+            options.ToolOutput.Output.ValueKind != JsonValueKind.String)
+        {
+            throw new ArgumentException("Delegation and automation tool output must be a string.", nameof(options));
+        }
     }
 
     private static bool ContainsReadOnlyAccessOverrides(SandboxPolicy? policy) =>

@@ -207,7 +207,21 @@ internal static class CodexThreadItemParser
     {
         if (!TryGetRequiredString(element, JsonFieldNames.Name, out var name) ||
             !TryGetOptionalString(element, JsonFieldNames.Namespace, out var @namespace) ||
+            !TryGetOptionalString(element, "kind", out var kindName) ||
+            !TryGetOptionalBool(element, "isSteer", out var isSteer) ||
             !TryGetRequiredElement(element, JsonFieldNames.Output, out var output))
+        {
+            return null;
+        }
+
+        FunctionCallOutputKind? kind = kindName switch
+        {
+            "toolResult" => FunctionCallOutputKind.ToolResult,
+            "delegation" => FunctionCallOutputKind.Delegation,
+            "automation" => FunctionCallOutputKind.Automation,
+            _ => null
+        };
+        if (kindName is not null && kind is null)
         {
             return null;
         }
@@ -218,7 +232,11 @@ internal static class CodexThreadItemParser
             name,
             @namespace,
             output,
-            raw);
+            raw)
+        {
+            Kind = kind,
+            IsSteer = isSteer ?? false
+        };
     }
 
     private static CodexThreadItem? ParseCollabAgentToolCall(string id, string type, JsonElement element, JsonElement raw)

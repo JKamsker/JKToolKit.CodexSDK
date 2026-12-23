@@ -15,9 +15,15 @@ public sealed record class ConfigReadParams
     public required bool IncludeLayers { get; init; }
 
     /// <summary>
+    /// Gets whether to return an empty origins map.
+    /// </summary>
+    [JsonPropertyName("excludeOrigins")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? ExcludeOrigins { get; init; }
+
+    /// <summary>
     /// Gets an optional working directory used to resolve project config layers.
     /// </summary>
     [JsonPropertyName(JsonFieldNames.Cwd)]
     public string? Cwd { get; init; }
 }
-

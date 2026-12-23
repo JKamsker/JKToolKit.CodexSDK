@@ -13,6 +13,12 @@ namespace JKToolKit.CodexSDK.Generated.Upstream.AppServer.V2;
 internal partial class TurnToolOutput
 {
 
+    /// <summary>
+    /// Delegation and automation prompts require string output. Only an opening prompt can appear in a turn summary. Omit or pass null for legacy detection.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("kind")]
+    public Kind3? Kind { get; set; } = default!;
+
     [System.Text.Json.Serialization.JsonPropertyName("name")]
     public string Name { get; set; } = default!;
 

@@ -410,6 +410,30 @@ public sealed class AppServerClientGuardrailSeamTests
         rpc.RequestCount.Should().Be(0);
     }
 
+    [Theory]
+    [InlineData(FunctionCallOutputKind.Delegation)]
+    [InlineData(FunctionCallOutputKind.Automation)]
+    public async Task StartTurn_WithPromptClassificationAndArrayOutput_ThrowsBeforeSendingRequest(FunctionCallOutputKind kind)
+    {
+        var rpc = new FakeRpc();
+        await using var client = new CodexAppServerClient(
+            new CodexAppServerClientOptions(), new FakeProcess(), rpc,
+            NullLogger.Instance, startExitWatcher: false);
+
+        var action = () => client.StartTurnAsync("thr_1", new TurnStartOptions
+        {
+            ToolOutput = new TurnToolOutput
+            {
+                Name = "tool",
+                Kind = kind,
+                Output = JsonSerializer.SerializeToElement(Array.Empty<object>())
+            }
+        });
+
+        await action.Should().ThrowAsync<ArgumentException>().WithMessage("*must be a string*");
+        rpc.RequestCount.Should().Be(0);
+    }
+
     [Fact]
     public async Task StartTurn_WithRuntimeWorkspaceRoots_WhenExperimentalDisabled_ThrowsBeforeSendingRequest()
     {

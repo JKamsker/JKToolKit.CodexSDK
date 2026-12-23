@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using FluentAssertions;
+using JKToolKit.CodexSDK.AppServer;
 using JKToolKit.CodexSDK.AppServer.ThreadRead;
 
 namespace JKToolKit.CodexSDK.Tests.Unit;
@@ -288,6 +289,19 @@ public sealed class AppServerThreadItemContractTests
     {
         var item = (CodexThreadItemFunctionCallOutput)Parse("""{"id":"i","type":"functionCallOutput","name":"tool","namespace":"ns","output":{"value":1}}""");
         item.Name.Should().Be("tool"); item.Namespace.Should().Be("ns"); item.Output.GetProperty("value").GetInt32().Should().Be(1);
+        item.Kind.Should().BeNull();
+        item.IsSteer.Should().BeFalse();
+    }
+
+    [Theory]
+    [InlineData("toolResult", FunctionCallOutputKind.ToolResult)]
+    [InlineData("delegation", FunctionCallOutputKind.Delegation)]
+    [InlineData("automation", FunctionCallOutputKind.Automation)]
+    public void FunctionOutput_PreservesClassificationAndSteering(string kind, FunctionCallOutputKind expected)
+    {
+        var item = (CodexThreadItemFunctionCallOutput)Parse("{\"id\":\"i\",\"type\":\"functionCallOutput\",\"name\":\"tool\",\"kind\":\"" + kind + "\",\"isSteer\":true,\"output\":\"result\"}");
+        item.Kind.Should().Be(expected);
+        item.IsSteer.Should().BeTrue();
     }
 
     [Fact]

@@ -35,7 +35,7 @@ internal partial class ThreadListParams
     /// Optional cwd filter or filters; when set, only threads whose session cwd exactly matches one of these paths are returned.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("cwd")]
-    public Cwd? Cwd { get; set; } = default!;
+    public Cwd2? Cwd { get; set; } = default!;
 
     /// <summary>
     /// Thread IDs to exclude before applying the result limit. Up to 100 entries; invalid IDs or a larger list are rejected, never truncated. Send the same exclusions on each page. Omitted, null, or empty means no exclusions.

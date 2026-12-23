@@ -11,8 +11,12 @@ public sealed class ConfigReadOptions
     public bool IncludeLayers { get; set; }
 
     /// <summary>
+    /// Gets or sets whether to return an empty origins map when only configuration values are needed.
+    /// </summary>
+    public bool? ExcludeOrigins { get; set; }
+
+    /// <summary>
     /// Gets or sets an optional working directory used to resolve project config layers.
     /// </summary>
     public string? Cwd { get; set; }
 }
-

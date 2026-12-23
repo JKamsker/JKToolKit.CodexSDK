@@ -20,6 +20,12 @@ internal partial class GetWorkspaceMessagesResponse
     public bool FeatureEnabled { get; set; } = default!;
 
     /// <summary>
+    /// Present only for enrolled gateway delivery; dismissal is local to CODEX_HOME.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("gateway")]
+    public Gateway? Gateway { get; set; } = default!;
+
+    /// <summary>
     /// Active workspace messages returned by the backend.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("messages")]

@@ -18,6 +18,21 @@ public sealed class ExperimentalFeatureListOptions
     /// Gets or sets the optional page size.
     /// </summary>
     public int? Limit { get; set; }
+
+    /// <summary>
+    /// Gets or sets the loaded thread whose effective configuration determines feature enablement.
+    /// </summary>
+    public string? ThreadId { get; set; }
+
+    /// <summary>
+    /// Gets or sets feature names to filter before pagination. Unknown names are ignored by the server.
+    /// </summary>
+    public IReadOnlyList<string>? Names { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether to request compact state rows instead of full records.
+    /// </summary>
+    public bool? Compact { get; set; }
 }
 
 /// <summary>
@@ -41,6 +56,11 @@ public sealed record class ExperimentalFeatureListEntry
 public sealed record class ExperimentalFeatureListResult
 {
     public required IReadOnlyList<ExperimentalFeatureListEntry> Data { get; init; }
+
+    /// <summary>
+    /// Gets compact response rows projected into feature entries, preserving their raw tuple or object.
+    /// </summary>
+    public IReadOnlyList<ExperimentalFeatureListEntry> States { get; init; } = Array.Empty<ExperimentalFeatureListEntry>();
     public string? NextCursor { get; init; }
     public required JsonElement Raw { get; init; }
 }
