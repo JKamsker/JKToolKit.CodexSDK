@@ -88,7 +88,14 @@ public sealed record class CodexThreadItemFunctionCallOutput(
     string? Namespace,
     JsonElement Output,
     JsonElement Raw)
-    : CodexThreadItem(Id, Type, Raw);
+    : CodexThreadItem(Id, Type, Raw)
+{
+    /// <summary>Gets the sender-provided output classification, if present.</summary>
+    public FunctionCallOutputKind? Kind { get; init; }
+
+    /// <summary>Gets whether this output was delivered to an already active turn.</summary>
+    public bool IsSteer { get; init; }
+}
 
 /// <summary>
 /// Represents a collaboration-tool call item.

@@ -48,6 +48,7 @@ internal sealed partial class CodexAppServerConfigClient
             new ConfigReadParams
             {
                 IncludeLayers = options.IncludeLayers,
+                ExcludeOrigins = options.ExcludeOrigins,
                 Cwd = options.Cwd
             },
             ct);

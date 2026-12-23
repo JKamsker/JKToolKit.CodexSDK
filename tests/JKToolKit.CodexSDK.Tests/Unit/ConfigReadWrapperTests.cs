@@ -69,6 +69,7 @@ public sealed class ConfigReadWrapperTests
                 p.Should().BeOfType<ConfigReadParams>();
                 var typed = (ConfigReadParams)p!;
                 typed.IncludeLayers.Should().BeTrue();
+                typed.ExcludeOrigins.Should().BeTrue();
                 typed.Cwd.Should().Be("C:/repo");
             },
             Result = rawResult
@@ -84,6 +85,7 @@ public sealed class ConfigReadWrapperTests
         var result = await client.ReadConfigAsync(new ConfigReadOptions
         {
             IncludeLayers = true,
+            ExcludeOrigins = true,
             Cwd = "C:/repo"
         });
 
@@ -144,4 +146,3 @@ public sealed class ConfigReadWrapperTests
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
     }
 }
-

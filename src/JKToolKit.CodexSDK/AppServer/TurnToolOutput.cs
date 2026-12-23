@@ -31,6 +31,13 @@ public sealed class TurnToolOutput
     public required JsonElement Output { get; set; }
 
     /// <summary>
+    /// Gets or sets the sender-provided output classification. Null preserves legacy detection.
+    /// </summary>
+    [JsonPropertyName("kind")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public FunctionCallOutputKind? Kind { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the server should retain this output in model history.
     /// </summary>
     [JsonPropertyName("retain")]

@@ -515,6 +515,72 @@ public sealed class AuthAccountConfigWrappersTests
         result.Data.Should().ContainSingle();
         result.Data[0].Name.Should().Be("apps");
         result.Data[0].Stage.Should().Be("beta");
+        result.States.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task ListExperimentalFeaturesAsync_ProjectsCompactRows_AndForwardsFilters()
+    {
+        var rpc = new FakeRpc
+        {
+            AssertMethod = "experimentalFeature/list",
+            AssertParams = parameters =>
+            {
+                var json = JsonSerializer.SerializeToElement(parameters);
+                json.GetProperty("compact").GetBoolean().Should().BeTrue();
+                json.GetProperty("threadId").GetString().Should().Be("thread-1");
+                json.GetProperty("names").EnumerateArray().Select(name => name.GetString())
+                    .Should().Equal("apps", "unknown");
+                json.GetProperty("cursor").GetString().Should().Be("page-2");
+            },
+            Result = JsonSerializer.SerializeToElement(new
+            {
+                data = Array.Empty<object>(),
+                states = new object[]
+                {
+                    new object[] { "unknown", "stable", false, true },
+                    new { name = "apps", stage = "beta", enabled = true, defaultEnabled = false, displayName = "Apps" }
+                },
+                nextCursor = "page-3"
+            })
+        };
+        await using var client = CreateClient(rpc);
+
+        var result = await client.ListExperimentalFeaturesAsync(new ExperimentalFeatureListOptions
+        {
+            ThreadId = "thread-1",
+            Names = ["apps", "unknown", "apps"],
+            Compact = true,
+            Cursor = "page-2"
+        });
+
+        result.Data.Should().BeEmpty();
+        result.NextCursor.Should().Be("page-3");
+        result.States.Select(entry => entry.Name).Should().Equal("unknown", "apps");
+        result.States[0].Enabled.Should().BeFalse();
+        result.States[0].DefaultEnabled.Should().BeTrue();
+        result.States[0].Raw.ValueKind.Should().Be(JsonValueKind.Array);
+        result.States[1].DisplayName.Should().Be("Apps");
+        result.States[1].Raw.ValueKind.Should().Be(JsonValueKind.Object);
+    }
+
+    [Theory]
+    [InlineData("null")]
+    [InlineData("{}")]
+    [InlineData("[[\"apps\",\"beta\",true]]")]
+    [InlineData("[[\"apps\",\"beta\",\"true\",false]]")]
+    public async Task ListExperimentalFeaturesAsync_RejectsMalformedCompactStates(string states)
+    {
+        var rpc = new FakeRpc
+        {
+            AssertMethod = "experimentalFeature/list",
+            Result = JsonDocument.Parse("{\"data\":[],\"states\":" + states + "}").RootElement.Clone()
+        };
+        await using var client = CreateClient(rpc);
+
+        var action = () => client.ListExperimentalFeaturesAsync(new ExperimentalFeatureListOptions { Compact = true });
+
+        await action.Should().ThrowAsync<InvalidOperationException>();
     }
 
     [Fact]

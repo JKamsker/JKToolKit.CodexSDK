@@ -33,7 +33,10 @@ internal sealed partial class CodexAppServerConfigClient
             new UpstreamV2.ExperimentalFeatureListParams
             {
                 Cursor = EmptyToNull(options.Cursor),
-                Limit = options.Limit
+                Limit = options.Limit,
+                ThreadId = EmptyToNull(options.ThreadId),
+                Names = options.Names?.Distinct(StringComparer.Ordinal).ToArray(),
+                Compact = options.Compact
             },
             ct);
 
@@ -231,34 +234,13 @@ internal sealed partial class CodexAppServerConfigClient
         var entries = new List<ExperimentalFeatureListEntry>();
         foreach (var item in data.EnumerateArray())
         {
-            if (item.ValueKind != JsonValueKind.Object)
-            {
-                throw new InvalidOperationException("experimentalFeature/list response contains a non-object entry in 'data'.");
-            }
-
-            var name = CodexAppServerClientJson.GetRequiredString(item, JsonFieldNames.Name, "experimentalFeature/list entry");
-            var stage = CodexAppServerClientJson.GetRequiredString(item, "stage", "experimentalFeature/list entry");
-            var enabled = CodexAppServerClientJson.GetBoolOrNull(item, JsonFieldNames.Enabled)
-                ?? throw new InvalidOperationException("Missing required boolean property 'enabled' on experimentalFeature/list entry.");
-            var defaultEnabled = CodexAppServerClientJson.GetBoolOrNull(item, "defaultEnabled")
-                ?? throw new InvalidOperationException("Missing required boolean property 'defaultEnabled' on experimentalFeature/list entry.");
-
-            entries.Add(new ExperimentalFeatureListEntry
-            {
-                Name = name,
-                Stage = stage,
-                DisplayName = CodexAppServerClientJson.GetStringOrNull(item, JsonFieldNames.DisplayName),
-                Description = CodexAppServerClientJson.GetStringOrNull(item, JsonFieldNames.Description),
-                Announcement = CodexAppServerClientJson.GetStringOrNull(item, "announcement"),
-                Enabled = enabled,
-                DefaultEnabled = defaultEnabled,
-                Raw = item.Clone()
-            });
+            entries.Add(ParseExperimentalFeatureEntry(item));
         }
 
         return new ExperimentalFeatureListResult
         {
             Data = entries,
+            States = ParseExperimentalFeatureStates(result),
             NextCursor = CodexAppServerClientJson.GetStringOrNull(result, JsonFieldNames.NextCursor),
             Raw = result
         };
