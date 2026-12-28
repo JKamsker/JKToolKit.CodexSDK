@@ -15,6 +15,7 @@ internal sealed partial class JsonRpcConnection : IJsonRpcConnection
     private readonly JsonSerializerOptions _serializerOptions;
     private readonly CancellationTokenSource _disposeCts = new();
     private readonly Task _readLoop;
+    private Task _notificationTail = Task.CompletedTask;
     private Exception? _fault;
     private int _faulted;
     private readonly SemaphoreSlim _writeGate = new(1, 1);
@@ -326,7 +327,9 @@ internal sealed partial class JsonRpcConnection : IJsonRpcConnection
         var handler = OnNotification;
         if (handler is not null)
         {
-            _ = Task.Run(async () =>
+            // Only the read loop appends callbacks. Preserve wire order without blocking
+            // the reader, since a handler can await a response on this same connection.
+            _notificationTail = _notificationTail.ContinueWith(async _ =>
             {
                 try
                 {
@@ -336,7 +339,7 @@ internal sealed partial class JsonRpcConnection : IJsonRpcConnection
                 {
                     _logger.LogTrace(ex, "JSON-RPC notification handler threw.");
                 }
-            }, CancellationToken.None);
+            }, CancellationToken.None, TaskContinuationOptions.None, TaskScheduler.Default).Unwrap();
         }
     }
 
