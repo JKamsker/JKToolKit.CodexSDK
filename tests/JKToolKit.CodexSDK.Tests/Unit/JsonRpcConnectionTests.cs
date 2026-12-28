@@ -44,6 +44,40 @@ public sealed class JsonRpcConnectionTests
     }
 
     [Fact]
+    public async Task Notifications_PreserveWireOrder_WhileHandlerAwaitsResponse()
+    {
+        await using var harness = await PipeHarness.CreateAsync();
+        await using var rpc = new JsonRpcConnection(
+            harness.ClientReader, harness.ClientWriter, includeJsonRpcHeader: true,
+            notificationBufferCapacity: 1, serializerOptions: null, logger: NullLogger.Instance);
+
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        var received = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        rpc.OnNotification += async notification =>
+        {
+            if (notification.Method == "first")
+                await rpc.SendRequestAsync("ping", null, cts.Token);
+
+            received.Enqueue(notification.Method);
+            if (received.Count == 3)
+                done.TrySetResult();
+        };
+
+        await harness.ServerWriter.WriteLineAsync("""{"jsonrpc":"2.0","method":"first"}""");
+        using var ping = JsonDocument.Parse((await harness.ServerReader.ReadLineAsync(cts.Token))!);
+        var id = ping.RootElement.GetProperty("id").GetInt64();
+
+        // Later notifications must wait for the first callback, but the response must not.
+        await harness.ServerWriter.WriteLineAsync("""{"jsonrpc":"2.0","method":"second"}""");
+        await harness.ServerWriter.WriteLineAsync("""{"jsonrpc":"2.0","method":"completed"}""");
+        await harness.ServerWriter.WriteLineAsync(JsonSerializer.Serialize(new { jsonrpc = "2.0", id, result = true }));
+
+        await done.Task.WaitAsync(cts.Token);
+        received.Should().Equal("first", "second", "completed");
+    }
+
+    [Fact]
     public async Task Notifications_AreDispatched()
     {
         await using var harness = await PipeHarness.CreateAsync();
