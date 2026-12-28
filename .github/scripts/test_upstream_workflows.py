@@ -107,7 +107,12 @@ class WorkflowShellTests(unittest.TestCase):
         self.assertIn("id-token: write", upload)
         self.assertEqual(1, ci.count("id-token: write"))
         self.assertLess(upload.index("uses: NuGet/login@"), upload.index("dotnet nuget push"))
-        self.assertIn("steps.nuget-login.outputs.NUGET_API_KEY", upload)
+        self.assertIn("      id: nuget-login\n      uses: NuGet/login@", upload)
+        self.assertIn("NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}", upload)
+        pushes = [line for line in upload.splitlines() if "dotnet nuget push" in line]
+        self.assertEqual(2, len(pushes))
+        for push in pushes:
+            self.assertIn('--api-key "$NUGET_API_KEY"', push)
         self.assertNotIn("secrets.", upload)
 
     def test_sync_release_and_model_contract(self) -> None:
