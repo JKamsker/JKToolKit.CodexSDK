@@ -82,11 +82,11 @@ internal sealed class CodexOwnedTurn(CodexThreadExecutionState owner)
         }
     }
 
-    internal bool IsServerFinished => _started.Task.IsCompletedSuccessfully && _started.Task.Result.ServerCompletion.IsCompleted;
+    internal bool IsServerFinished => _started.Task.Status == TaskStatus.RanToCompletion && _started.Task.Result.ServerCompletion.IsCompleted;
 
     internal void ValidateReturnedHandle(CodexTurnHandle handle)
     {
-        if (!_started.Task.IsCompletedSuccessfully || !ReferenceEquals(_started.Task.Result, handle))
+        if (_started.Task.Status != TaskStatus.RanToCompletion || !ReferenceEquals(_started.Task.Result, handle))
             throw new InvalidOperationException("Turn middleware must return the handle from next.");
     }
 

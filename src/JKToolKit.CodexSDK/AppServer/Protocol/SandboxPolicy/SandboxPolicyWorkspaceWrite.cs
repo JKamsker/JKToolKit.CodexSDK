@@ -76,7 +76,7 @@ public abstract partial record class SandboxPolicy
                 if (string.IsNullOrWhiteSpace(path))
                     throw new ArgumentException("Writable roots cannot contain null, empty, or whitespace paths.", parameterName);
 
-                if (!Path.IsPathFullyQualified(path))
+                if (!PathCompatibility.IsFullyQualified(path))
                     throw new ArgumentException($"Writable root '{path}' must be an absolute path.", parameterName);
             }
 

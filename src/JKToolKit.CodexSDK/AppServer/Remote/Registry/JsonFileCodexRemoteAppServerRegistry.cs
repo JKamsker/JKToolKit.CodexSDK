@@ -129,7 +129,11 @@ public sealed class JsonFileCodexRemoteAppServerRegistry : ICodexRemoteAppServer
             return new RegistryDocument();
         }
 
+#if NETSTANDARD2_0
+        using var stream = File.OpenRead(_path);
+#else
         await using var stream = File.OpenRead(_path);
+#endif
         var document = await JsonSerializer.DeserializeAsync<RegistryDocument>(stream, _jsonOptions, ct)
             .ConfigureAwait(false);
         return document?.SchemaVersion == SchemaVersion
@@ -147,7 +151,11 @@ public sealed class JsonFileCodexRemoteAppServerRegistry : ICodexRemoteAppServer
 
         document.SchemaVersion = SchemaVersion;
         var tempPath = _path + ".tmp";
+#if NETSTANDARD2_0
+        using (var stream = File.Create(tempPath))
+#else
         await using (var stream = File.Create(tempPath))
+#endif
         {
             await JsonSerializer.SerializeAsync(stream, document, _jsonOptions, ct).ConfigureAwait(false);
         }

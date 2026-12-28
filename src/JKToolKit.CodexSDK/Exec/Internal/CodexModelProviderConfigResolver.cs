@@ -203,6 +203,11 @@ internal static partial class CodexModelProviderConfigResolver
         return true;
     }
 
+#if NETSTANDARD2_0
+    private static readonly Regex CachedProfileSectionRegex = new("^profiles\\.(?<profile>[^.]+)$", RegexOptions.CultureInvariant);
+    private static Regex ProfileSectionRegex() => CachedProfileSectionRegex;
+#else
     [GeneratedRegex("^profiles\\.(?<profile>[^.]+)$", RegexOptions.CultureInvariant)]
     private static partial Regex ProfileSectionRegex();
+#endif
 }

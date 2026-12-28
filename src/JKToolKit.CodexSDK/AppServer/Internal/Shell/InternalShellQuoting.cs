@@ -9,6 +9,6 @@ internal static class InternalShellQuoting
             return "''";
         }
 
-        return "'" + value.Replace("'", "'\"'\"'", StringComparison.Ordinal) + "'";
+        return "'" + value.Replace("'", "'\"'\"'") + "'";
     }
 }

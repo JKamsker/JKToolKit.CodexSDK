@@ -26,7 +26,7 @@ internal sealed partial class CodexSessionRunner
                 timeoutCts.Cancel();
                 _ = metaTask.ContinueWith(t => { _ = t.Exception; }, TaskContinuationOptions.OnlyOnFaulted);
 
-                if (exitTask.IsCompletedSuccessfully || process.HasExited)
+                if (exitTask.Status == TaskStatus.RanToCompletion || process.HasExited)
                 {
                     throw new InvalidOperationException($"Codex process exited with code {process.ExitCode} before session_meta was received.");
                 }

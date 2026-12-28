@@ -111,7 +111,7 @@ internal sealed partial class CodexAppServerConfigClient
                 Reason = EmptyToNull(options.Reason),
                 ThreadId = EmptyToNull(options.ThreadId),
                 IncludeLogs = options.IncludeLogs,
-                Tags = options.Tags is null ? null : new Dictionary<string, string>(options.Tags),
+                Tags = options.Tags is null ? null : options.Tags.ToDictionary(x => x.Key, x => x.Value),
                 ExtraLogFiles = options.ExtraLogFiles?
                     .Where(static path => !string.IsNullOrWhiteSpace(path))
                     .ToArray()
@@ -148,7 +148,7 @@ internal sealed partial class CodexAppServerConfigClient
                 Reason = EmptyToNull(options.Reason),
                 ThreadId = EmptyToNull(options.ThreadId),
                 IncludeLogs = options.IncludeLogs,
-                Tags = options.Tags is null ? null : new Dictionary<string, string>(options.Tags),
+                Tags = options.Tags is null ? null : options.Tags.ToDictionary(x => x.Key, x => x.Value),
                 ExtraLogFiles = options.ExtraLogFiles?
                     .Where(static path => !string.IsNullOrWhiteSpace(path))
                     .ToArray()

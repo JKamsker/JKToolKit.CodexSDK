@@ -76,7 +76,7 @@ public sealed record CodexLaunch
         if (string.IsNullOrWhiteSpace(key))
             throw new ArgumentException("Environment key cannot be empty or whitespace.", nameof(key));
 
-        var env = new Dictionary<string, string>(Environment);
+        var env = Environment.ToDictionary(x => x.Key, x => x.Value);
         env[key] = value;
 
         return this with { Environment = new ReadOnlyDictionary<string, string>(env) };

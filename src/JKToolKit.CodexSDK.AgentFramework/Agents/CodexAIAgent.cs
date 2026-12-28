@@ -79,7 +79,7 @@ public sealed class CodexAIAgent : AIAgent
     /// <inheritdoc />
     protected override ValueTask<AgentSession> CreateSessionCoreAsync(CancellationToken cancellationToken)
     {
-        return ValueTask.FromResult<AgentSession>(new CodexAgentSession());
+        return new ValueTask<AgentSession>(new CodexAgentSession());
     }
 
     /// <inheritdoc />
@@ -88,7 +88,7 @@ public sealed class CodexAIAgent : AIAgent
         JsonSerializerOptions? jsonSerializerOptions = null,
         CancellationToken cancellationToken = default)
     {
-        return ValueTask.FromResult(CodexAgentSessionJson.Serialize(GetSession(session), jsonSerializerOptions));
+        return new ValueTask<JsonElement>(CodexAgentSessionJson.Serialize(GetSession(session), jsonSerializerOptions));
     }
 
     /// <inheritdoc />
@@ -97,7 +97,7 @@ public sealed class CodexAIAgent : AIAgent
         JsonSerializerOptions? jsonSerializerOptions = null,
         CancellationToken cancellationToken = default)
     {
-        return ValueTask.FromResult<AgentSession>(CodexAgentSessionJson.Deserialize(serializedSession));
+        return new ValueTask<AgentSession>(CodexAgentSessionJson.Deserialize(serializedSession));
     }
 
     /// <inheritdoc />

@@ -72,7 +72,12 @@ internal sealed class StdioProcess : IStdioProcess
         _shutdownTimeout = shutdownTimeout;
         _logger = logger;
 
+#if NETSTANDARD2_0
+        // Framework defaults to the console code page for redirected stdin.
+        Stdin = new StreamWriter(process.StandardInput.BaseStream, new System.Text.UTF8Encoding(false)) { AutoFlush = true };
+#else
         Stdin = process.StandardInput;
+#endif
         Stdout = process.StandardOutput;
         Stderr = process.StandardError;
 
