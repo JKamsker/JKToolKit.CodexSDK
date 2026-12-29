@@ -13,7 +13,7 @@ internal sealed class WebSocketJsonRpcMessageTransport : IJsonRpcMessageTranspor
     private readonly WebSocket _socket;
     private readonly Uri _uri;
     private readonly ILogger _logger;
-    private readonly TaskCompletionSource _completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource<bool> _completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private int _disposed;
 
     internal WebSocketJsonRpcMessageTransport(WebSocket socket, Uri uri, ILogger logger)
@@ -87,7 +87,7 @@ internal sealed class WebSocketJsonRpcMessageTransport : IJsonRpcMessageTranspor
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
-                _completion.TrySetResult();
+                _completion.TrySetResult(true);
                 yield break;
             }
             catch (Exception ex)
@@ -98,7 +98,7 @@ internal sealed class WebSocketJsonRpcMessageTransport : IJsonRpcMessageTranspor
 
             if (message is null)
             {
-                _completion.TrySetResult();
+                _completion.TrySetResult(true);
                 yield break;
             }
 
@@ -133,7 +133,7 @@ internal sealed class WebSocketJsonRpcMessageTransport : IJsonRpcMessageTranspor
         finally
         {
             _socket.Dispose();
-            _completion.TrySetResult();
+            _completion.TrySetResult(true);
         }
     }
 

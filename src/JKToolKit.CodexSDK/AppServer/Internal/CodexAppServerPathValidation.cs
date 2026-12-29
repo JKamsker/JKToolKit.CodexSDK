@@ -11,7 +11,7 @@ internal static class CodexAppServerPathValidation
             throw new ArgumentException($"{displayName} cannot be empty or whitespace.", paramName);
         }
 
-        if (!Path.IsPathFullyQualified(path))
+        if (!PathCompatibility.IsFullyQualified(path))
         {
             throw new ArgumentException($"{displayName} must be an absolute path.", paramName);
         }
@@ -32,7 +32,7 @@ internal static class CodexAppServerPathValidation
                 throw new ArgumentException($"{displayName} entries cannot be empty or whitespace.", paramName);
             }
 
-            if (!Path.IsPathFullyQualified(path))
+            if (!PathCompatibility.IsFullyQualified(path))
             {
                 throw new ArgumentException($"{displayName} entries must be absolute paths.", paramName);
             }
@@ -46,7 +46,7 @@ internal static class CodexAppServerPathValidation
             throw new InvalidOperationException($"Missing required absolute path '{propertyName}' on {context}.");
         }
 
-        if (!Path.IsPathFullyQualified(path))
+        if (!PathCompatibility.IsFullyQualified(path))
         {
             throw new InvalidOperationException($"Property '{propertyName}' on {context} must be an absolute path.");
         }
@@ -61,7 +61,7 @@ internal static class CodexAppServerPathValidation
             return null;
         }
 
-        if (!Path.IsPathFullyQualified(path))
+        if (!PathCompatibility.IsFullyQualified(path))
         {
             throw new InvalidOperationException($"Property '{propertyName}' on {context} must be an absolute path.");
         }

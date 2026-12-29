@@ -186,7 +186,7 @@ internal static class CodexAppServerClientConfigReadParsers
             p.ValueKind == JsonValueKind.String && double.TryParse(
                 p.GetString(), NumberStyles.Float, CultureInfo.InvariantCulture, out seconds))
         {
-            if (!double.IsFinite(seconds) || seconds < 0)
+            if (double.IsInfinity(seconds) || double.IsNaN(seconds) || seconds < 0)
             {
                 return null;
             }

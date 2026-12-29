@@ -20,7 +20,7 @@ public sealed class CodexTurnHandle : IAsyncDisposable
     private readonly TaskCompletionSource<CodexTurnResult> _result = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private bool _observersCompleted;
     private Exception? _observerError;
-    private readonly TaskCompletionSource _serverFinished = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource<bool> _serverFinished = new(TaskCreationOptions.RunContinuationsAsynchronously);
     internal Task ServerCompletion => _serverFinished.Task;
     internal bool KeepRegisteredUntilTerminal { get; set; }
 
@@ -76,7 +76,7 @@ public sealed class CodexTurnHandle : IAsyncDisposable
 
     internal void Complete(TurnCompletedNotification completed)
     {
-        _serverFinished.TrySetResult();
+        _serverFinished.TrySetResult(true);
         lock (_observersLock)
         {
             if (_observersCompleted) return;
@@ -90,7 +90,7 @@ public sealed class CodexTurnHandle : IAsyncDisposable
 
     internal void Terminate(Exception? error = null)
     {
-        _serverFinished.TrySetResult();
+        _serverFinished.TrySetResult(true);
         TerminateObservation(error);
     }
 
@@ -255,7 +255,7 @@ public sealed class CodexTurnHandle : IAsyncDisposable
         if (!KeepRegisteredUntilTerminal || ServerCompletion.IsCompleted)
         {
             _onDispose();
-            _serverFinished.TrySetResult();
+            _serverFinished.TrySetResult(true);
         }
         TerminateObservation();
 

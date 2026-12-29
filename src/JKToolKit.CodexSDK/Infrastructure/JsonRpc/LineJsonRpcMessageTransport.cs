@@ -6,7 +6,7 @@ internal sealed class LineJsonRpcMessageTransport : IJsonRpcMessageTransport
 {
     private readonly TextReader _reader;
     private readonly TextWriter _writer;
-    private readonly TaskCompletionSource _completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource<bool> _completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     public LineJsonRpcMessageTransport(TextReader reader, TextWriter writer)
     {
@@ -35,7 +35,7 @@ internal sealed class LineJsonRpcMessageTransport : IJsonRpcMessageTransport
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
-                _completion.TrySetResult();
+                _completion.TrySetResult(true);
                 yield break;
             }
             catch (Exception ex)
@@ -46,7 +46,7 @@ internal sealed class LineJsonRpcMessageTransport : IJsonRpcMessageTransport
 
             if (line is null)
             {
-                _completion.TrySetResult();
+                _completion.TrySetResult(true);
                 yield break;
             }
 
@@ -58,7 +58,7 @@ internal sealed class LineJsonRpcMessageTransport : IJsonRpcMessageTransport
     {
         // The reader and writer are owned by the process/stream lifetime that created the transport.
         // Disposing the transport only completes the receive loop bookkeeping.
-        _completion.TrySetResult();
+        _completion.TrySetResult(true);
         return ValueTask.CompletedTask;
     }
 }

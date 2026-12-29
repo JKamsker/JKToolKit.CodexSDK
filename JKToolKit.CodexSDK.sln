@@ -19,6 +19,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JKToolKit.CodexSDK.Semantic
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JKToolKit.CodexSDK.AgentFramework", "src\JKToolKit.CodexSDK.AgentFramework\JKToolKit.CodexSDK.AgentFramework.csproj", "{585F6C4C-B797-4EBC-8748-3EBB3A5FFF9D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetFrameworkSmoke", "tests\NetFrameworkSmoke\NetFrameworkSmoke.csproj", "{6335983F-C49B-4966-B3CC-365B8E8F1694}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,6 +31,18 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Debug|x64.Build.0 = Debug|Any CPU
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Debug|x86.Build.0 = Debug|Any CPU
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Release|x64.ActiveCfg = Release|Any CPU
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Release|x64.Build.0 = Release|Any CPU
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Release|x86.ActiveCfg = Release|Any CPU
+		{6335983F-C49B-4966-B3CC-365B8E8F1694}.Release|x86.Build.0 = Release|Any CPU
 		{AF064512-4AF5-454E-944B-BFA7551D8804}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{AF064512-4AF5-454E-944B-BFA7551D8804}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AF064512-4AF5-454E-944B-BFA7551D8804}.Debug|x64.ActiveCfg = Debug|Any CPU
@@ -106,6 +120,7 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{6335983F-C49B-4966-B3CC-365B8E8F1694} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{AF064512-4AF5-454E-944B-BFA7551D8804} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{B50F1F52-99F5-4F4B-90DC-5288F11C810C} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{D6BA2A77-D95D-493C-8AC5-2D951891EB21} = {0AB3BF05-4346-4AA6-1389-037BE0695223}

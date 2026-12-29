@@ -245,7 +245,9 @@ internal static class ProcessStartInfoBuilder
     {
         // Avoid platform-default codepages (especially on Windows) leaking into JSON-RPC/JSONL streams.
         var utf8NoBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+#if !NETSTANDARD2_0
         startInfo.StandardInputEncoding = utf8NoBom;
+#endif
         startInfo.StandardOutputEncoding = utf8NoBom;
         startInfo.StandardErrorEncoding = utf8NoBom;
     }

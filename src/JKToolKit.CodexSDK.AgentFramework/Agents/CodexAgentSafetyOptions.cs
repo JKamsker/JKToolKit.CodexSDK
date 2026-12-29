@@ -1,3 +1,8 @@
+#if NETSTANDARD2_0
+using ToolNameSet = System.Collections.Generic.ISet<string>;
+#else
+using ToolNameSet = System.Collections.Generic.IReadOnlySet<string>;
+#endif
 using System.Text.Json;
 using JKToolKit.CodexSDK.Models;
 using Microsoft.Extensions.AI;
@@ -27,12 +32,12 @@ public sealed class CodexAgentSafetyOptions
     /// <summary>
     /// Gets or sets the exact Agent Framework tool names allowed to run.
     /// </summary>
-    public IReadOnlySet<string>? AllowedToolNames { get; set; }
+    public ToolNameSet? AllowedToolNames { get; set; }
 
     /// <summary>
     /// Gets or sets the exact Agent Framework tool names denied from running.
     /// </summary>
-    public IReadOnlySet<string>? DeniedToolNames { get; set; }
+    public ToolNameSet? DeniedToolNames { get; set; }
 
     /// <summary>
     /// Gets or sets the sandbox mode used when neither run options nor agent options specify one.

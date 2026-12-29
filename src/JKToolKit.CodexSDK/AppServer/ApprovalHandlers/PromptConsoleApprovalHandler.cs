@@ -30,37 +30,37 @@ public sealed partial class PromptConsoleApprovalHandler : IAppServerApprovalHan
 
         if (method == AppServerMethods.ItemCommandExecutionRequestApproval)
         {
-            return ValueTask.FromResult(HandleCommandExecutionRequestApproval(@params));
+            return new ValueTask<JsonElement>(HandleCommandExecutionRequestApproval(@params));
         }
 
         if (method == AppServerMethods.ItemFileChangeRequestApproval)
         {
-            return ValueTask.FromResult(HandleFileChangeRequestApproval(@params));
+            return new ValueTask<JsonElement>(HandleFileChangeRequestApproval(@params));
         }
 
         if (method == AppServerMethods.McpServerElicitationRequest)
         {
-            return ValueTask.FromResult(HandleMcpServerElicitationRequest(@params));
+            return new ValueTask<JsonElement>(HandleMcpServerElicitationRequest(@params));
         }
 
         if (method == AppServerMethods.ItemPermissionsRequestApproval)
         {
-            return ValueTask.FromResult(HandlePermissionsRequestApproval(@params));
+            return new ValueTask<JsonElement>(HandlePermissionsRequestApproval(@params));
         }
 
         if (method == "item/tool/requestUserInput")
         {
-            return ValueTask.FromResult(HandleRequestUserInput(@params));
+            return new ValueTask<JsonElement>(HandleRequestUserInput(@params));
         }
 
         if (method == "item/tool/call")
         {
-            return ValueTask.FromResult(HandleDynamicToolCall(@params));
+            return new ValueTask<JsonElement>(HandleDynamicToolCall(@params));
         }
 
         if (method == "account/chatgptAuthTokens/refresh")
         {
-            return ValueTask.FromResult(HandleChatgptAuthTokensRefresh(@params));
+            return new ValueTask<JsonElement>(HandleChatgptAuthTokensRefresh(@params));
         }
 
         var (acceptDecision, declineDecision) = method switch
@@ -81,7 +81,7 @@ public sealed partial class PromptConsoleApprovalHandler : IAppServerApprovalHan
                        string.Equals(answer, "yes", StringComparison.OrdinalIgnoreCase);
 
         var decision = approved ? acceptDecision : declineDecision;
-        return ValueTask.FromResult(JsonSerializer.SerializeToElement(new { decision }, SerializerOptions));
+        return new ValueTask<JsonElement>(JsonSerializer.SerializeToElement(new { decision }, SerializerOptions));
     }
 
     private static JsonElement HandleCommandExecutionRequestApproval(JsonElement? @params)
@@ -365,7 +365,7 @@ public sealed partial class PromptConsoleApprovalHandler : IAppServerApprovalHan
             Console.Error.Write(q.IsSecret ? "Answer (input hidden, comma-separated): " : "Answer (comma-separated): ");
             var line = q.IsSecret ? ReadSecretLine() : (Console.ReadLine() ?? string.Empty);
             var tokens = line
-                .Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+                .Split(',', StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()).Where(x => x.Length > 0).ToArray();
 
             var resolved = new List<string>(tokens.Length);
             foreach (var token in tokens)

@@ -36,7 +36,7 @@ public sealed class AlwaysApproveHandler : IAppServerApprovalHandler
             _ => throw new InvalidOperationException($"Unknown approval request method '{method}'."),
         };
 
-        return ValueTask.FromResult(response);
+        return new ValueTask<JsonElement>(response);
     }
 
     private static T? DeserializeOrNull<T>(JsonElement? @params) where T : class

@@ -26,7 +26,7 @@ internal sealed class ResilientAppServerConnection : IAsyncDisposable
     private volatile Exception? _fault;
     private CodexAppServerDisconnectedException? _lastDisconnect;
     private Task? _exitMonitorTask;
-    private readonly TaskCompletionSource _exitTcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource<bool> _exitTcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private static readonly AppServerNotificationDropStats EmptyDropStats = new(0, 0, 0, 0, 0, 0);
 
     public ResilientAppServerConnection(
@@ -391,7 +391,7 @@ internal sealed class ResilientAppServerConnection : IAsyncDisposable
     {
         if (error is null)
         {
-            _exitTcs.TrySetResult();
+            _exitTcs.TrySetResult(true);
         }
         else
         {

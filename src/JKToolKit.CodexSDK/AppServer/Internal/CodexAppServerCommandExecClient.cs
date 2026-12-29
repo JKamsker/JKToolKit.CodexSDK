@@ -30,7 +30,7 @@ internal sealed class CodexAppServerCommandExecClient
                 Cwd = options.Cwd,
                 DisableOutputCap = options.DisableOutputCap,
                 DisableTimeout = options.DisableTimeout,
-                Env = options.Env is null ? null : new Dictionary<string, string?>(options.Env, StringComparer.Ordinal),
+                Env = options.Env is null ? null : options.Env.ToDictionary(x => x.Key, x => x.Value, StringComparer.Ordinal),
                 OutputBytesCap = options.OutputBytesCap,
                 ProcessId = options.ProcessId,
                 SandboxPolicy = BuildSandboxPolicy(options.SandboxPolicy),

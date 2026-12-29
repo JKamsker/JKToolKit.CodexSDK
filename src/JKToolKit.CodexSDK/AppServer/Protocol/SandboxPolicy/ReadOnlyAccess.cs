@@ -66,7 +66,7 @@ public abstract record class ReadOnlyAccess
                 if (string.IsNullOrWhiteSpace(path))
                     throw new ArgumentException("Readable roots cannot contain null, empty, or whitespace paths.", parameterName);
 
-                if (!Path.IsPathFullyQualified(path))
+                if (!PathCompatibility.IsFullyQualified(path))
                     throw new ArgumentException($"Readable root '{path}' must be an absolute path.", parameterName);
             }
 

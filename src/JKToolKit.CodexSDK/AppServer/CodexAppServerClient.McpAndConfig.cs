@@ -393,7 +393,7 @@ public sealed class WindowsSandboxSetupStartOptions
                 if (string.IsNullOrWhiteSpace(value))
                     throw new ArgumentException("Cwd cannot be empty or whitespace when provided.", nameof(value));
 
-                if (!Path.IsPathFullyQualified(value))
+                if (!PathCompatibility.IsFullyQualified(value))
                     throw new ArgumentException("Cwd must be an absolute path when provided.", nameof(value));
             }
 

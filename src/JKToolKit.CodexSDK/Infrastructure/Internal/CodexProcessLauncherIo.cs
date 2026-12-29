@@ -103,7 +103,12 @@ internal static class CodexProcessLauncherIo
     {
         if (text is not null)
         {
+#if NETSTANDARD2_0
+            var bytes = System.Text.Encoding.UTF8.GetBytes(text);
+            await process.StandardInput.BaseStream.WriteAsync(bytes, 0, bytes.Length, cancellationToken).ConfigureAwait(false);
+#else
             await process.StandardInput.WriteAsync(text.AsMemory(), cancellationToken).ConfigureAwait(false);
+#endif
             await process.StandardInput.FlushAsync(cancellationToken).ConfigureAwait(false);
         }
 

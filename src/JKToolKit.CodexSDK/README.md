@@ -72,7 +72,7 @@ For a resumed session:
 
 ### Prerequisites
 
-- .NET 10 SDK
+- .NET 10 SDK to build from source. The core and Agent Framework packages target both `net10.0` and `netstandard2.0`. The latter allows use in .NET Framework hosts with a compatible Codex CLI.
 - Codex CLI installed (`codex` / `codex.cmd` on PATH)
 
 ### Start a session and stream events

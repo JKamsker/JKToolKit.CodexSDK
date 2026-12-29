@@ -214,7 +214,7 @@ internal sealed class CodexAppServerFilesystemClient
             throw new ArgumentException("Path cannot be empty or whitespace.", paramName);
         }
 
-        if (!Path.IsPathFullyQualified(path))
+        if (!PathCompatibility.IsFullyQualified(path))
         {
             throw new ArgumentException("Path must be absolute.", paramName);
         }
@@ -238,7 +238,7 @@ internal sealed class CodexAppServerFilesystemClient
     private static string GetRequiredResponsePath(JsonElement obj, string context)
     {
         var path = CodexAppServerClientJson.GetRequiredString(obj, JsonFieldNames.Path, context);
-        if (!Path.IsPathFullyQualified(path))
+        if (!PathCompatibility.IsFullyQualified(path))
         {
             throw new InvalidOperationException($"Path returned from {context} must be absolute.");
         }
