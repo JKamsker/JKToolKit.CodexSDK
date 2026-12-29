@@ -2,6 +2,19 @@ using JKToolKit.CodexSDK;
 using JKToolKit.CodexSDK.AgentFramework.Agents;
 using JKToolKit.CodexSDK.AppServer;
 
+if (args.Contains("app-server"))
+{
+    SmokeServer.Run();
+    return;
+}
+if (args.Contains("--child"))
+{
+    Thread.Sleep(TimeSpan.FromSeconds(60));
+    return;
+}
+
+StandardChecks.CheckCulture();
+
 if (args.Length != 1 || !File.Exists(args[0]))
     throw new ArgumentException("Pass the path to codex.exe.");
 
@@ -10,6 +23,7 @@ try
 {
     using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
     var ct = timeout.Token;
+    await StandardChecks.CheckTurnAsync(home.FullName, ct);
     await using var sdk = CodexSdk.Create(builder => builder.ConfigureAppServer(options =>
     {
         options.CodexExecutablePath = Path.GetFullPath(args[0]);

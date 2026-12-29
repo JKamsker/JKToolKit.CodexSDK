@@ -274,6 +274,23 @@ jobs:
       - name: Test published runtime
         run: dotnet artifacts/smoke-publish/HighLevelSmoke.dll --require-match
 
+      - name: Restore .NET Framework smoke test and audit dependencies
+        if: runner.os == 'Windows'
+        run: dotnet restore tests/NetFrameworkSmoke -p:NuGetAuditMode=all -warnaserror:NU1903,NU1900
+
+      - name: Build .NET Framework smoke test
+        if: runner.os == 'Windows'
+        run: dotnet build tests/NetFrameworkSmoke -c Release --no-restore
+
+      - name: Exercise .NET Standard assets on .NET Framework 4.8.1
+        if: runner.os == 'Windows'
+        timeout-minutes: 3
+        shell: pwsh
+        run: |
+          $cli = Get-ChildItem artifacts/smoke-publish -Recurse -Filter codex.exe | Select-Object -First 1
+          if (!$cli) { throw "Missing published Codex executable" }
+          & ./tests/NetFrameworkSmoke/bin/Release/net481/NetFrameworkSmoke.exe $cli.FullName
+
   NugetUpload:
     needs: [automation-tests, changes, build-and-test, coverage, runtime-packages, runtime-smoke]
     if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))) && needs.automation-tests.result == 'success' && needs.changes.outputs.package_changed == 'true' && needs.build-and-test.result == 'success' && needs.coverage.result == 'success' && needs.runtime-packages.result == 'success' && needs.runtime-smoke.result == 'success'

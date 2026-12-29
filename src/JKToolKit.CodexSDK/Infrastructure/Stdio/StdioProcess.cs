@@ -184,6 +184,10 @@ internal sealed class StdioProcess : IStdioProcess
                 if (!Process.HasExited)
                 {
                     Process.Kill(entireProcessTree: true);
+#if NETSTANDARD2_0
+                    // Keep the Exited handler alive until the Framework wait task observes termination.
+                    await Completion.WaitAsync(StderrDrainTimeout).ConfigureAwait(false);
+#endif
                 }
             }
             catch

@@ -5,7 +5,7 @@ namespace JKToolKit.CodexSDK.Exec.Internal;
 internal static partial class CodexClientRegexes
 {
 #if NETSTANDARD2_0
-    private static readonly Regex CachedSessionIdRegex = new("(?<![A-Za-z0-9_\\\\-])\"?(?:session(?:[_\\s-]?id)?|thread(?:[_\\s-]?id)?|sid)\"?\\s*[:=]\\s*\"?([^\\s\\\"',}]+)\"?", RegexOptions.IgnoreCase);
+    private static readonly Regex CachedSessionIdRegex = new("(?<![A-Za-z0-9_\\\\-])\"?(?:session(?:[_\\s-]?id)?|thread(?:[_\\s-]?id)?|sid)\"?\\s*[:=]\\s*\"?([^\\s\\\"',}]+)\"?", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     internal static Regex SessionIdRegex() => CachedSessionIdRegex;
 #else
     [GeneratedRegex("(?<![A-Za-z0-9_\\\\-])\"?(?:session(?:[_\\s-]?id)?|thread(?:[_\\s-]?id)?|sid)\"?\\s*[:=]\\s*\"?([^\\s\\\"',}]+)\"?", RegexOptions.IgnoreCase)]
@@ -21,7 +21,7 @@ internal static partial class CodexClientRegexes
 #endif
 
 #if NETSTANDARD2_0
-    private static readonly Regex CachedBearerRegex = new(@"(authorization\s*[:=]\s*bearer\s+)([^\s""]+)", RegexOptions.IgnoreCase);
+    private static readonly Regex CachedBearerRegex = new(@"(authorization\s*[:=]\s*bearer\s+)([^\s""]+)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     internal static Regex BearerRegex() => CachedBearerRegex;
 #else
     [GeneratedRegex(@"(authorization\s*[:=]\s*bearer\s+)([^\s""]+)", RegexOptions.IgnoreCase)]
@@ -29,7 +29,7 @@ internal static partial class CodexClientRegexes
 #endif
 
 #if NETSTANDARD2_0
-    private static readonly Regex CachedKeyValueSecretRegex = new(@"\b(api[_-]?key|token|access[_-]?token|refresh[_-]?token|openai[_-]?api[_-]?key|github[_-]?token)\b\s*[:=]\s*([^\s""]+)", RegexOptions.IgnoreCase);
+    private static readonly Regex CachedKeyValueSecretRegex = new(@"\b(api[_-]?key|token|access[_-]?token|refresh[_-]?token|openai[_-]?api[_-]?key|github[_-]?token)\b\s*[:=]\s*([^\s""]+)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     internal static Regex KeyValueSecretRegex() => CachedKeyValueSecretRegex;
 #else
     [GeneratedRegex(@"\b(api[_-]?key|token|access[_-]?token|refresh[_-]?token|openai[_-]?api[_-]?key|github[_-]?token)\b\s*[:=]\s*([^\s""]+)", RegexOptions.IgnoreCase)]
