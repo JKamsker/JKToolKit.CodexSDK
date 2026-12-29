@@ -168,7 +168,7 @@ public sealed class MessageTransportCoverageTests
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         var connect = WebSocketJsonRpcMessageTransport.ConnectAsync(new Uri($"ws://127.0.0.1:{endpoint.Port}"),
             null, TimeSpan.FromMilliseconds(100), NullLogger.Instance, deadline.Token);
-        using var client = await listener.AcceptTcpClientAsync(deadline.Token);
+        // Never accept or answer: the timeout can fire before the TCP connection is even made.
         await Assert.ThrowsAsync<TimeoutException>(() => connect);
         deadline.IsCancellationRequested.Should().BeFalse();
     }

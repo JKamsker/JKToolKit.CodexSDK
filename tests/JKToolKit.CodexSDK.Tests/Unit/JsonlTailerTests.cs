@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using JKToolKit.CodexSDK.Abstractions;
 using JKToolKit.CodexSDK.Infrastructure;
 using JKToolKit.CodexSDK.Exec;
 using JKToolKit.CodexSDK.Tests.TestHelpers;
@@ -386,7 +387,8 @@ public class JsonlTailerTests : IDisposable
         var initialContent = new string('x', 1024) + Environment.NewLine;
         File.WriteAllText(filePath, initialContent, new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 
-        var tailer = new JsonlTailer(new RealFileSystem(), NullLogger<JsonlTailer>.Instance, _options);
+        var fileSystem = new TailReadyFileSystem();
+        var tailer = new JsonlTailer(fileSystem, NullLogger<JsonlTailer>.Instance, _options);
         var streamOptions = new EventStreamOptions(FromBeginning: false);
 
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
@@ -414,7 +416,8 @@ public class JsonlTailerTests : IDisposable
             }
         }, cts.Token);
 
-        await Task.Delay(200, cts.Token);
+        // Starting at the end only skips the old content if the tailer opened the file first.
+        await fileSystem.ReachedEndOfFile.WaitAsync(cts.Token);
 
         var rewrittenJson = "{\"after\":1}" + Environment.NewLine;
         var rewrittenBytes = new List<byte> { 0xEF, 0xBB, 0xBF };
@@ -436,7 +439,8 @@ public class JsonlTailerTests : IDisposable
         var filePath = Path.Combine(_tempDirectory, "rotate.jsonl");
         File.WriteAllText(filePath, "Line 1" + Environment.NewLine);
 
-        var tailer = new JsonlTailer(new RealFileSystem(), NullLogger<JsonlTailer>.Instance, _options);
+        var fileSystem = new TailReadyFileSystem();
+        var tailer = new JsonlTailer(fileSystem, NullLogger<JsonlTailer>.Instance, _options);
         var streamOptions = new EventStreamOptions(FromBeginning: false);
 
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
@@ -464,7 +468,8 @@ public class JsonlTailerTests : IDisposable
             }
         }, cts.Token);
 
-        await Task.Delay(200, cts.Token);
+        // Starting at the end only skips the old content if the tailer opened the file first.
+        await fileSystem.ReachedEndOfFile.WaitAsync(cts.Token);
 
         var rotatedPath = filePath + ".1";
         File.Move(filePath, rotatedPath);
@@ -495,5 +500,39 @@ public class JsonlTailerTests : IDisposable
 
         // Assert
         result.Should().Equal("{\"b\":2}");
+    }
+
+    /// <summary>Signals once the tailer has opened the file and polled it at end of file.</summary>
+    private sealed class TailReadyFileSystem : IFileSystem
+    {
+        private readonly RealFileSystem _inner = new();
+        private readonly TaskCompletionSource _reachedEnd = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private volatile bool _sizePolled;
+
+        public Task ReachedEndOfFile => _reachedEnd.Task;
+
+        public bool FileExists(string path) => _inner.FileExists(path);
+
+        public bool DirectoryExists(string path) => _inner.DirectoryExists(path);
+
+        public IEnumerable<string> GetFiles(string directory, string searchPattern) => _inner.GetFiles(directory, searchPattern);
+
+        public Stream OpenRead(string path) => _inner.OpenRead(path);
+
+        public long GetFileSize(string path)
+        {
+            var size = _inner.GetFileSize(path);
+            _sizePolled = true;
+            return size;
+        }
+
+        public DateTime GetFileCreationTimeUtc(string path)
+        {
+            // The tailer reads the creation time on open and again after each size poll.
+            // Signal after the latter so the test never changes the file mid-poll.
+            var creationTime = _inner.GetFileCreationTimeUtc(path);
+            if (_sizePolled) _reachedEnd.TrySetResult();
+            return creationTime;
+        }
     }
 }

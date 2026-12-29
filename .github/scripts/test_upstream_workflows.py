@@ -101,6 +101,20 @@ class WorkflowShellTests(unittest.TestCase):
         self.assertIn("needs.resume.outputs.proceed == 'true'", parity)
         self.assertIn("upstream_sync_gate.py can-resume", workflow)
 
+    def test_nuget_upload_uses_trusted_publishing(self) -> None:
+        ci = (WORKFLOWS / "ci.yml").read_text()
+        upload = ci.split("\n  NugetUpload:\n", 1)[1].split("\n  GitHubRelease:\n", 1)[0]
+        self.assertIn("id-token: write", upload)
+        self.assertEqual(1, ci.count("id-token: write"))
+        self.assertLess(upload.index("uses: NuGet/login@"), upload.index("dotnet nuget push"))
+        self.assertIn("      id: nuget-login\n      uses: NuGet/login@", upload)
+        self.assertIn("NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}", upload)
+        pushes = [line for line in upload.splitlines() if "dotnet nuget push" in line]
+        self.assertEqual(2, len(pushes))
+        for push in pushes:
+            self.assertIn('--api-key "$NUGET_API_KEY"', push)
+        self.assertNotIn("secrets.", upload)
+
     def test_sync_release_and_model_contract(self) -> None:
         ci = (WORKFLOWS / "ci.yml").read_text()
         release_job = ci.split("\n  GitHubRelease:\n", 1)[1]

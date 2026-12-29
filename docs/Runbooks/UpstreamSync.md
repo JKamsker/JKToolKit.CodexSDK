@@ -7,10 +7,12 @@
 - The workflows use the built-in `GITHUB_TOKEN` by default. Repository Actions settings must allow GitHub Actions to create pull requests.
 - `GH_AW_GITHUB_TOKEN` is optional. Configure a repository-owner token with repository and workflow access when owner attribution is needed. The same selection is used for PR creation, merge, and repair dispatch.
 - `OPENAI_API_KEY` and `CODEX_LB_BASE_URL` are used by the parity agent workflow.
-- `BW_ACCESS_TOKEN` lets post-merge CI retrieve the NuGet API key without storing it in the repository.
-- A repository `NUGET_API_KEY` secret overrides the Bitwarden key. Use a valid
-  publishing key scoped to `JKToolKit.CodexSDK*`; NuGet HTTP 403 means the key
-  has expired, is invalid, or lacks permission. After rotating the key, dispatch
+- NuGet publishing uses [trusted publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing),
+  so no NuGet API key is stored. The `NugetUpload` job exchanges its GitHub OIDC
+  token for a key that lasts one hour. The nuget.org policy must be active, owned
+  by `Weirdo`, cover `JKToolKit.*`, and name this repository and `ci.yml`. Renaming
+  the workflow or adding a job environment requires updating the policy.
+- If the NuGet login or upload fails, check that policy first. Then dispatch
   CI on the default branch with `publish=true` and the merged `release_sha`.
   Identical packages are skipped so a partially published release can resume.
 

@@ -91,7 +91,15 @@ internal sealed class StdioProcess : IStdioProcess
         ct.ThrowIfCancellationRequested();
 
         using var startupCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        startupCts.CancelAfter(launchOptions.StartupTimeout);
+        if (launchOptions.StartupTimeout == TimeSpan.Zero)
+        {
+            // CancelAfter(0) fires from a timer, which can lose the race with the startup delay below.
+            startupCts.Cancel();
+        }
+        else
+        {
+            startupCts.CancelAfter(launchOptions.StartupTimeout);
+        }
 
         var startInfo = StdioProcessStartInfoBuilder.Create(launchOptions);
         var process = new Process { StartInfo = startInfo, EnableRaisingEvents = true };
